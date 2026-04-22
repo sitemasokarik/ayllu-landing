@@ -1,0 +1,61 @@
+<!-- GALERÍA LIGHTBOX -->
+<div class="lightbox" *ngIf="selectedImage" (click)="closeImage()">
+  <button class="nav-btn left" (click)="prevImage(); $event.stopPropagation()" aria-label="Anterior">
+    ‹
+  </button>
+
+  <!-- evitamos que el click en la imagen se propague al backdrop -->
+  <img
+    [src]="selectedImage"
+    class="lightbox-img"
+    (click)="$event.stopPropagation()"
+    alt="Imagen local"
+  >
+
+  <button class="nav-btn right" (click)="nextImage(); $event.stopPropagation()" aria-label="Siguiente">
+    ›
+  </button>
+
+  <!-- contador opcional -->
+  <div class="lightbox-counter" (click)="$event.stopPropagation()">
+    {{ currentIndex + 1 }} / {{ currentImages.length }}
+  </div>
+</div>
+<!-- Banner -->
+<section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_locales.jpg);">
+  <div class="container text-center">
+    <h2 class="text-white">Nuestros Locales</h2>
+  </div>
+</section>
+
+<div class="section-title-img text-center pt-5">
+  <img src="assets/images/section-title.png" alt="">
+</div>
+
+<!-- Locales -->
+<section class="section-padding-new">
+  <div class="container">
+    <div *ngIf="loading" class="text-center py-5">
+      <p>Cargando locales...</p>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading">
+      <div class="col-md-4" *ngFor="let local of locales">
+        <div class="local-card">
+        <img 
+          [src]="local.fotosUrls[0]" 
+          [alt]="local.nombre"
+          (click)="openImage(local.fotosUrls[0], local.fotosUrls)"
+          style="cursor: zoom-in;"
+        >
+          <div class="card-body">
+            <h5>{{ local.nombre }}</h5>
+            <p>Capacidad: {{ local.capacidad }} personas</p>
+            <p>{{ local.direccion }}</p>
+            <a href="/presupuesto-evento" class="theme-btn px-4 mt-2">Reservar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

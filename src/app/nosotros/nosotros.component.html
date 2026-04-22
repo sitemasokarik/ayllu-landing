@@ -1,0 +1,78 @@
+        <!-- Sección Banner -->
+        <section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_nosotros.jpg);">
+            <div class="container">
+                <div class="row">
+                    <div class="col col-xs-12">
+                        <div class="wpo-breadcumb-wrap">
+                        <h2>Nosotros</h2>
+                        <!-- <ol class="wpo-breadcumb-wrap">
+                            <li><a href="index">Inicio</a></li>
+                            <li>Nosotros</li>
+                        </ol> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contenido principal -->
+        <section class="wpo-about-section section-padding">
+            <div class="container">
+                <div class="wpo-about-section-wrapper">
+                <div class="row align-items-center">
+
+                    <!-- IMAGEN -->
+                    <div class="col-lg-5 col-md-12 col-12 hover_img">
+                    <div class="wpo-about-img">
+                        <img class="w-100"
+                        [src]="about?.imagenesUrls?.[0] || 'assets/images/equipo_ayllu.jpeg'" 
+                        alt="Equipo Ayllu Eventos">
+                    </div>
+                    </div>
+
+                    <!-- CONTENIDO -->
+                    <div class="col-lg-7 col-md-12 col-12">
+                    <div class="wpo-about-content">
+                        <div class="about-title">
+                        <h2>{{ about?.titulo || '¿Quiénes somos?' }}</h2>
+                        </div>
+
+                        <div class="text-justify">
+                        <p>{{ about?.descripcion }}</p>
+
+                        <a href="/contactanos" class="btn-ver-mas">Contáctanos</a>
+                        </div>
+                    </div>
+                    </div>
+
+                </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Valores -->
+        <section class="wpo-fun-fact-section pb-4" *ngIf="about?.valores?.length">
+            <div class="container">
+
+                <div class="row text-center">
+                <div class="col">
+                    <h2>Nuestros valores</h2>
+                </div>
+                </div>
+
+                <div class="row mt-5">
+
+                <div class="col-md-4" *ngFor="let item of about.valores">
+                    <div class="grid">
+                    <h3>{{ item.nombre }}</h3>
+                    <p>{{ item.descripcion }}</p>
+                    </div>
+                </div>
+
+                </div>
+
+            </div>
+        </section>

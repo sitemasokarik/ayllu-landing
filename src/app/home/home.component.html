@@ -1,0 +1,89 @@
+<!-- hero slider -->
+<section class="wpo-hero-slider wpo-hero-style-3">
+  <div class="swiper-container">
+    <div class="swiper-wrapper">
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <div class="slide-inner slide-bg-image" style="background-image:url('/assets/images/banner-3.jpg')">
+          <div class="container-fluid">
+            <div class="slide-content">
+              <div class="slide-title-sub">
+                <span>
+                  <i><img src="/assets/images/slider/shape7.png" alt=""></i>
+                  Matrimonios
+                  <i><img src="/assets/images/slider/shape8.png" alt=""></i>
+                </span>
+              </div>
+              <div class="slide-title">
+                <h2>Hacemos de tu boda un recuerdo inolvidable</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- swiper controls -->
+    <!-- <div class="swiper-pagination"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div> -->
+  </div>
+</section>
+
+<!-- servicios -->
+    <section class="wpo-Service-section section-padding" id="Service">
+      <div class="container">
+        <div class="wpo-section-title">
+          <div class="section-title-img">
+            <img src="/assets/images/section-title.png" alt="">
+          </div>
+          <h2>Eventos</h2>
+        </div>
+
+        <div *ngIf="loading" class="text-center py-5">
+          <p>Cargando servicios...</p>
+        </div>
+
+        <div class="wpo-Service-wrap" *ngIf="!loading">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-12" *ngFor="let servicio of servicios">
+              <div class="wpo-Service-item">
+                <div class="wpo-Service-img">
+                  <img [src]="servicio.imagen" [alt]="servicio.nombre">
+                </div>
+                <div class="wpo-Service-text">
+                  <a routerLink="/servicios">{{servicio.nombre}}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- about -->
+<section class="wpo-about-section">
+  <div class="container">
+    <div class="wpo-about-section-wrapper">
+      <div class="row align-items-center">
+        <div class="col-lg-6 col-md-12 col-12 hover_img">
+          <div class="wpo-about-img">
+            <img [src]="about?.imagenesUrls?.[0] || '/assets/images/equipo_ayllu.jpeg'"  class="img-fluid w-100" alt="">
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-12">
+          <div class="wpo-about-content">
+            <div class="about-title">
+              <h2 class="text-center">Su evento exitoso es nuestro trabajo.</h2>
+            </div>
+            <div class="wpo-about-content-inner">
+              <span>Nosotros</span>
+              <p [innerText]="about?.descripcion"></p>
+              <a href="nosotros" class="btn-ver-mas">Ver más</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

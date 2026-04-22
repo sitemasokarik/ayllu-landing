@@ -1,0 +1,59 @@
+        <style>
+        .service-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .service-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .service-card .card-body {
+            padding: 20px;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .service-card h5 {
+            font-weight: 600;
+        }
+        .service-card p {
+            font-size: 0.95rem;
+        }
+    </style>
+    <!-- Banner -->
+<section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_servicios.jpg);">
+  <div class="container text-center">
+    <h2 class="text-white">Nuestros Servicios</h2>
+  </div>
+</section>
+
+        <div class="wpo-section-title mt-5">
+          <div class="section-title-img">
+            <img src="/assets/images/section-title.png" alt="">
+          </div>
+          <h2>Eventos</h2>
+        </div>
+
+        <section class="section-padding-new">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Servicio 1 -->
+                    <div class="col-md-4" *ngFor="let servicio of servicios">
+                        <div class="service-card">
+                            <img [src]="servicio.imagen" [alt]="servicio.nombre">
+                            <div class="card-body">
+                                <h5>{{servicio.nombre}}</h5>
+                                <p>{{servicio.descripcion}}</p>
+                                <a href="contactanos" class="theme-btn px-4 mt-2">Solicitar Información</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
