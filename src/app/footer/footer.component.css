@@ -1,0 +1,301 @@
+/* ═══ Ayllu Footer — tema claro ═══ */
+.ayllu-footer {
+  --rose: #a3888c;
+  --rose-dark: #8b6b6b;
+  --orange: #f47820;
+  --dark: #1a1719;
+  --cream: #faf7f5;
+  --gold: #c9a87c;
+  --white: #ffffff;
+  --text-muted: #6b6568;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+  background: var(--white);
+  color: var(--text-muted);
+  border-top: 3px solid var(--orange);
+}
+
+.ayllu-footer__glow {
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 120, 32, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ayllu-footer__main {
+  position: relative;
+  z-index: 1;
+  padding: 72px 0 56px;
+}
+
+.ayllu-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr 1.3fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ─── Brand ─── */
+.ayllu-footer__logo {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.ayllu-footer__logo img {
+  height: 72px;
+  width: auto;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.ayllu-footer__logo:hover img {
+  transform: scale(1.03);
+  opacity: 0.9;
+}
+
+.ayllu-footer__tagline {
+  font-family: "Jost", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+  max-width: 280px;
+}
+
+.ayllu-footer__social {
+  display: flex;
+  gap: 12px;
+}
+
+.ayllu-footer__social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 1px solid rgba(163, 136, 140, 0.2);
+  color: var(--rose-dark);
+  font-size: 1.15rem;
+  transition: all 0.3s ease;
+}
+
+.ayllu-footer__social a:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(244, 120, 32, 0.3);
+}
+
+/* ─── Columns ─── */
+.ayllu-footer__heading {
+  font-family: "Gilda Display", serif;
+  font-size: 1.15rem;
+  color: var(--dark);
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(163, 136, 140, 0.18);
+  position: relative;
+}
+
+.ayllu-footer__heading::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 36px;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+
+.ayllu-footer__links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ayllu-footer__links li {
+  margin-bottom: 12px;
+}
+
+.ayllu-footer__links a {
+  font-family: "Jost", sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+  display: inline-block;
+}
+
+.ayllu-footer__links a:hover {
+  color: var(--orange);
+  padding-left: 4px;
+}
+
+/* ─── Contact ─── */
+.ayllu-footer__contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ayllu-footer__contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: "Jost", sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.ayllu-footer__contact a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  word-break: break-word;
+}
+
+.ayllu-footer__contact a:hover {
+  color: var(--orange);
+}
+
+.ayllu-footer__contact-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(244, 120, 32, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange);
+  font-size: 1.1rem;
+}
+
+/* ─── CTA box ─── */
+.ayllu-footer__cta {
+  background: var(--cream);
+  border: 1px solid rgba(163, 136, 140, 0.15);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 32px rgba(26, 23, 25, 0.06);
+}
+
+.ayllu-footer__cta-label {
+  display: block;
+  font-family: "Jost", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.ayllu-footer__cta-title {
+  font-family: "Gilda Display", serif;
+  font-size: 1.15rem;
+  color: var(--dark);
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.ayllu-footer__cta p {
+  font-family: "Jost", sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.ayllu-footer__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--white);
+  background: var(--orange);
+  padding: 12px 22px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(244, 120, 32, 0.3);
+}
+
+.ayllu-footer__btn:hover {
+  background: var(--rose);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(163, 136, 140, 0.35);
+}
+
+.ayllu-footer__btn iconify-icon {
+  font-size: 1.1em;
+}
+
+/* ─── Bottom bar ─── */
+.ayllu-footer__bottom {
+  position: relative;
+  z-index: 1;
+  padding: 20px 0;
+  border-top: 1px solid rgba(163, 136, 140, 0.15);
+  background: var(--cream);
+}
+
+.ayllu-footer__bottom p {
+  margin: 0;
+  text-align: center;
+  font-family: "Jost", sans-serif;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 991px) {
+  .ayllu-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 32px;
+  }
+
+  .ayllu-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .ayllu-footer__tagline {
+    max-width: 100%;
+  }
+
+  .ayllu-footer__cta {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 575px) {
+  .ayllu-footer__main {
+    padding: 56px 0 40px;
+  }
+
+  .ayllu-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ayllu-footer__brand,
+  .ayllu-footer__cta {
+    grid-column: auto;
+  }
+}

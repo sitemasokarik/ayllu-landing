@@ -1,0 +1,101 @@
+<div class="ayllu-page">
+  <section
+    class="ayllu-page-hero ayllu-page-hero--compact"
+    [style.background-image]="'url(' + bannerUrl + ')'"
+  >
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Portal cliente</span>
+      <h1 class="ayllu-page-hero__title">Iniciar sesión</h1>
+      <p class="ayllu-page-hero__subtitle">Accede a tu cuenta para gestionar cotizaciones y solicitudes.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Ingresar</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayllu-section ayllu-section--cream">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+          <div class="ayllu-portal-card">
+            <div class="ayllu-portal-card__head">
+              <iconify-icon icon="solar:user-circle-bold" class="ayllu-portal-card__icon"></iconify-icon>
+              <h2>Bienvenido de nuevo</h2>
+              <p>Ingresa con el correo y contraseña de tu cuenta Ayllu.</p>
+            </div>
+
+            <form class="ayllu-form ayllu-form--portal" #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+              <div class="ayllu-field">
+                <label class="ayllu-field__label" for="login-email">Correo electrónico</label>
+                <input
+                  id="login-email"
+                  type="email"
+                  class="form-control"
+                  [(ngModel)]="email"
+                  name="email"
+                  #emailCtrl="ngModel"
+                  required
+                  email
+                  autocomplete="email"
+                  placeholder="tu@correo.com"
+                  [class.is-invalid]="(submitted || emailCtrl.touched) && emailCtrl.invalid"
+                />
+                <p class="ayllu-field__error" *ngIf="(submitted || emailCtrl.touched) && emailCtrl.errors?.['required']">
+                  El correo es obligatorio.
+                </p>
+                <p class="ayllu-field__error" *ngIf="(submitted || emailCtrl.touched) && emailCtrl.errors?.['email']">
+                  Ingresa un correo electrónico válido.
+                </p>
+              </div>
+
+              <div class="ayllu-field">
+                <label class="ayllu-field__label" for="login-password">Contraseña</label>
+                <div class="ayllu-password-field">
+                  <input
+                    id="login-password"
+                    [type]="showPassword ? 'text' : 'password'"
+                    class="form-control"
+                    [(ngModel)]="password"
+                    name="password"
+                    #passwordCtrl="ngModel"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                    placeholder="Mínimo 6 caracteres"
+                    [class.is-invalid]="(submitted || passwordCtrl.touched) && passwordCtrl.invalid"
+                  />
+                  <button type="button" class="ayllu-password-field__toggle" (click)="togglePassword()" tabindex="-1">
+                    <iconify-icon [icon]="showPassword ? 'solar:eye-closed-bold' : 'solar:eye-bold'"></iconify-icon>
+                  </button>
+                </div>
+                <p class="ayllu-field__error" *ngIf="(submitted || passwordCtrl.touched) && passwordCtrl.errors?.['required']">
+                  La contraseña es obligatoria.
+                </p>
+                <p class="ayllu-field__error" *ngIf="(submitted || passwordCtrl.touched) && passwordCtrl.errors?.['minlength']">
+                  La contraseña debe tener al menos 6 caracteres.
+                </p>
+              </div>
+
+              <div class="ayllu-alert ayllu-alert--error" *ngIf="error">
+                <iconify-icon icon="solar:danger-circle-bold"></iconify-icon>
+                <span>{{ error }}</span>
+              </div>
+
+              <button type="submit" class="ayllu-btn ayllu-btn--primary w-100" [disabled]="loading">
+                <iconify-icon *ngIf="!loading" icon="solar:login-2-bold"></iconify-icon>
+                {{ loading ? 'Ingresando...' : 'Ingresar' }}
+              </button>
+            </form>
+
+            <p class="ayllu-portal-card__footer">
+              ¿No tienes cuenta?
+              <a routerLink="/registro">Crea tu cuenta aquí</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

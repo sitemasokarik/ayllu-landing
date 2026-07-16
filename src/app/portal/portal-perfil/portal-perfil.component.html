@@ -1,0 +1,34 @@
+<div class="portal-panel" *ngIf="loading"><p>Cargando perfil...</p></div>
+
+<div class="row g-4" *ngIf="!loading">
+  <div class="col-lg-6">
+    <div class="ayllu-portal-card">
+      <h3>Mis datos</h3>
+      <div class="ayllu-field">
+        <label class="ayllu-field__label">DNI</label>
+        <input class="form-control" [value]="numeroDocumento" disabled />
+        <p class="ayllu-field__hint">El DNI no se modifica. Vincula tu historial de cotizaciones.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6"><div class="ayllu-field"><label class="ayllu-field__label">Nombres</label><input class="form-control" [(ngModel)]="nombres" /></div></div>
+        <div class="col-md-6"><div class="ayllu-field"><label class="ayllu-field__label">Apellidos</label><input class="form-control" [(ngModel)]="apellidos" /></div></div>
+        <div class="col-md-6"><div class="ayllu-field"><label class="ayllu-field__label">Correo</label><input class="form-control" type="email" [(ngModel)]="email" /></div></div>
+        <div class="col-md-6"><div class="ayllu-field"><label class="ayllu-field__label">Teléfono</label><input class="form-control" [(ngModel)]="telefono" /></div></div>
+      </div>
+      <div class="ayllu-alert ayllu-alert--error" *ngIf="error">{{ error }}</div>
+      <div class="ayllu-alert ayllu-alert--success" *ngIf="success">{{ success }}</div>
+      <button class="ayllu-btn ayllu-btn--primary mt-2" (click)="guardarPerfil()" [disabled]="saving">{{ saving ? 'Guardando...' : 'Guardar cambios' }}</button>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="ayllu-portal-card">
+      <h3>Cambiar contraseña</h3>
+      <div class="ayllu-field"><label class="ayllu-field__label">Contraseña actual</label><input type="password" class="form-control" [(ngModel)]="passwordActual" /></div>
+      <div class="ayllu-field"><label class="ayllu-field__label">Nueva contraseña</label><input type="password" class="form-control" [(ngModel)]="passwordNueva" /></div>
+      <div class="ayllu-field"><label class="ayllu-field__label">Confirmar nueva</label><input type="password" class="form-control" [(ngModel)]="confirmPassword" /></div>
+      <div class="ayllu-alert ayllu-alert--error" *ngIf="pwdError">{{ pwdError }}</div>
+      <div class="ayllu-alert ayllu-alert--success" *ngIf="pwdSuccess">{{ pwdSuccess }}</div>
+      <button class="ayllu-btn ayllu-btn--outline mt-2" (click)="cambiarPassword()" [disabled]="savingPwd">{{ savingPwd ? 'Actualizando...' : 'Actualizar contraseña' }}</button>
+    </div>
+  </div>
+</div>

@@ -1,8 +1,13 @@
-import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { API } from '../config/api.config';
+import { parseMediaUrls } from '../shared/media.util';
+import { buildMapEmbedUrl, getPageBanner } from '../shared/landing-config.util';
+import { LandingConfigService } from '../shared/landing-config.service';
+import { MediaCarouselComponent } from '../shared/media-carousel/media-carousel.component';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 interface Local {
   localID: number;
@@ -19,87 +24,131 @@ interface Local {
 @Component({
   selector: 'app-locales',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, RouterOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [CommonModule, HttpClientModule, RouterLink, MediaCarouselComponent],
   templateUrl: './locales.component.html',
-  styleUrls: ['./locales.component.css']
+  styleUrls: ['./locales.component.css'],
 })
 export class LocalesComponent implements OnInit {
   loading = true;
   locales: Local[] = [];
+  bannerUrl = '/assets/images/banner_locales.jpg';
 
   selectedImage: string | null = null;
   currentImages: string[] = [];
-  currentIndex: number = 0;
+  currentIndex = 0;
 
-  private apiUrl = 'https://aylluperuback.premiumasp.net/api/v1/local/getall';
+  detailLocal: Local | null = null;
+  showDetailModal = false;
+  showTycModal = false;
+  tycLocal: Local | null = null;
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = `${API.local}/getall`;
+
+  constructor(
+    private http: HttpClient,
+    private landingConfigService: LandingConfigService,
+    private sanitizer: DomSanitizer,
+  ) {}
 
   ngOnInit(): void {
+    this.landingConfigService.getConfig().subscribe((cfg) => {
+      this.bannerUrl = getPageBanner(cfg, 'locales');
+    });
     this.loadLocales();
   }
 
-  getAllLocales(): Observable<any> {
-    return this.http.get<any>(this.apiUrl);
+  loadLocales(): void {
+    this.http.get<any>(this.apiUrl).subscribe({
+      next: (res) => {
+        this.locales = (res.data || [])
+          .filter((local: Local) => local.estado === true)
+          .map((local: Local) => ({
+            ...local,
+            fotosUrls: parseMediaUrls(local.fotosUrls),
+          }));
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      },
+    });
   }
 
-  // abrir imagen: pasamos todas las imágenes del local
-  openImage(url: string, images: string[]) {
-    this.currentImages = Array.isArray(images) ? images : [];
-    // si por alguna razón el url no está exactamente en el array, forzamos index 0
+  getPhotos(local: Local): string[] {
+    return local?.fotosUrls?.length ? local.fotosUrls : [];
+  }
+
+  getMapUrl(address: string): SafeResourceUrl | null {
+    const url = buildMapEmbedUrl(address);
+    return url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
+  }
+
+  openDetail(local: Local): void {
+    this.detailLocal = local;
+    this.showDetailModal = true;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeDetail(): void {
+    this.showDetailModal = false;
+    this.detailLocal = null;
+    document.body.style.overflow = '';
+  }
+
+  openTyc(local: Local, event?: Event): void {
+    event?.stopPropagation();
+    if (!local.terminosCondiciones?.trim()) return;
+    this.tycLocal = local;
+    this.showTycModal = true;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeTyc(): void {
+    this.showTycModal = false;
+    this.tycLocal = null;
+    if (!this.showDetailModal) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  openImage(url: string, images: string[], event?: Event): void {
+    event?.stopPropagation();
+    this.currentImages = Array.isArray(images) ? images.filter(Boolean) : [];
     const idx = this.currentImages.indexOf(url);
     this.currentIndex = idx !== -1 ? idx : 0;
     this.selectedImage = this.currentImages[this.currentIndex] ?? url;
   }
 
-  closeImage() {
+  closeImage(): void {
     this.selectedImage = null;
     this.currentImages = [];
     this.currentIndex = 0;
   }
 
-  nextImage() {
-    if (!this.currentImages || this.currentImages.length === 0) return;
+  nextImage(): void {
+    if (!this.currentImages.length) return;
     this.currentIndex = (this.currentIndex + 1) % this.currentImages.length;
     this.selectedImage = this.currentImages[this.currentIndex];
   }
 
-  prevImage() {
-    if (!this.currentImages || this.currentImages.length === 0) return;
+  prevImage(): void {
+    if (!this.currentImages.length) return;
     this.currentIndex = (this.currentIndex - 1 + this.currentImages.length) % this.currentImages.length;
     this.selectedImage = this.currentImages[this.currentIndex];
   }
 
-  // Soporte de teclado: flechas y ESC
   @HostListener('window:keydown', ['$event'])
-  handleKeyDown(event: KeyboardEvent) {
-    if (!this.selectedImage) return;
-
-    if (event.key === 'ArrowRight') {
-      this.nextImage();
-      event.preventDefault();
-    } else if (event.key === 'ArrowLeft') {
-      this.prevImage();
-      event.preventDefault();
-    } else if (event.key === 'Escape') {
-      this.closeImage();
-      event.preventDefault();
+  handleKeyDown(event: KeyboardEvent): void {
+    if (this.selectedImage) {
+      if (event.key === 'ArrowRight') { this.nextImage(); event.preventDefault(); }
+      else if (event.key === 'ArrowLeft') { this.prevImage(); event.preventDefault(); }
+      else if (event.key === 'Escape') { this.closeImage(); event.preventDefault(); }
+      return;
     }
-  }
-
-  loadLocales(): void {
-    this.getAllLocales().subscribe({
-      next: (res) => {
-        console.log('Respuesta completa de la API:', res);
-        // Filtramos solo los locales activos
-        this.locales = (res.data || []).filter((local: Local) => local.estado === true);
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Error al cargar locales:', err);
-        this.loading = false;
-      }
-    });
+    if (event.key === 'Escape') {
+      if (this.showTycModal) this.closeTyc();
+      else if (this.showDetailModal) this.closeDetail();
+    }
   }
 }

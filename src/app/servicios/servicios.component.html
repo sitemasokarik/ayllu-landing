@@ -1,59 +1,85 @@
-        <style>
-        .service-card {
-            border: 1px solid #eee;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            background: #fff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-        }
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-        .service-card .card-body {
-            padding: 20px;
-        }
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        .service-card h5 {
-            font-weight: 600;
-        }
-        .service-card p {
-            font-size: 0.95rem;
-        }
-    </style>
-    <!-- Banner -->
-<section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_servicios.jpg);">
-  <div class="container text-center">
-    <h2 class="text-white">Nuestros Servicios</h2>
-  </div>
-</section>
+<div class="ayllu-page">
 
-        <div class="wpo-section-title mt-5">
-          <div class="section-title-img">
-            <img src="/assets/images/section-title.png" alt="">
-          </div>
-          <h2>Eventos</h2>
+  <div class="service-modal" *ngIf="showDetailModal && detailServicio" (click)="closeDetail()">
+    <div class="service-modal__panel" (click)="$event.stopPropagation()">
+      <button type="button" class="service-modal__close" (click)="closeDetail()" aria-label="Cerrar">×</button>
+      <div class="service-modal__hero" *ngIf="getPhotos(detailServicio).length">
+        <app-media-carousel
+          [images]="getPhotos(detailServicio)"
+          [alt]="detailServicio.nombre"
+          [autoPlayMs]="6000">
+        </app-media-carousel>
+      </div>
+      <div class="service-modal__body">
+        <span class="service-modal__eyebrow">Servicio</span>
+        <h2>{{ detailServicio.nombre }}</h2>
+        <p class="service-modal__text">{{ detailServicio.descripcion }}</p>
+        <div class="service-modal__actions">
+          <a routerLink="/contactanos" class="ayllu-btn ayllu-btn--primary" (click)="closeDetail()">Solicitar información</a>
+          <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--outline" (click)="closeDetail()">Cotizar evento</a>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <section class="section-padding-new">
-            <div class="container">
-                <div class="row g-4">
-                    <!-- Servicio 1 -->
-                    <div class="col-md-4" *ngFor="let servicio of servicios">
-                        <div class="service-card">
-                            <img [src]="servicio.imagen" [alt]="servicio.nombre">
-                            <div class="card-body">
-                                <h5>{{servicio.nombre}}</h5>
-                                <p>{{servicio.descripcion}}</p>
-                                <a href="contactanos" class="theme-btn px-4 mt-2">Solicitar Información</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+  <section class="ayllu-page-hero" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Experiencias</span>
+      <h1 class="ayllu-page-hero__title">Nuestros Servicios</h1>
+      <p class="ayllu-page-hero__subtitle">Producción integral para cada tipo de celebración, diseñada a tu medida.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Servicios</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayllu-section ayllu-section--cream">
+    <div class="container">
+      <div class="ayllu-section-head">
+        <span class="ayllu-section-head__eyebrow">Lo que hacemos</span>
+        <h2>Eventos</h2>
+        <p>Descubre las experiencias que diseñamos con pasión, precisión y atención al detalle.</p>
+      </div>
+
+      <div *ngIf="loading" class="ayllu-page-loading">
+        <div class="ayllu-page-loading__spinner"></div>
+        <p>Cargando servicios...</p>
+      </div>
+
+      <div class="ayllu-services-grid" *ngIf="!loading">
+        <article class="ayllu-service-card" *ngFor="let servicio of servicios">
+          <div class="ayllu-service-card__media">
+            <app-media-carousel
+              *ngIf="getPhotos(servicio).length; else noServicePhoto"
+              [images]="getPhotos(servicio)"
+              [alt]="servicio.nombre"
+              [compact]="true"
+              [autoPlayMs]="5500">
+            </app-media-carousel>
+            <ng-template #noServicePhoto>
+              <div class="ayllu-service-card__placeholder">
+                <iconify-icon icon="solar:calendar-bold"></iconify-icon>
+              </div>
+            </ng-template>
+            <span class="ayllu-service-card__count" *ngIf="getPhotos(servicio).length > 1">
+              {{ getPhotos(servicio).length }} fotos
+            </span>
+          </div>
+          <div class="ayllu-service-card__body">
+            <h3>{{ servicio.nombre }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+            <div class="ayllu-service-card__actions">
+              <button type="button" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm" (click)="openDetail(servicio)">
+                Ver detalles
+              </button>
+              <a routerLink="/contactanos" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm">Solicitar información</a>
             </div>
-        </section>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,83 @@
+.portal-ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.portal-ticket-item {
+  text-align: left;
+  border: 1px solid rgba(163, 136, 140, 0.18);
+  background: #faf7f5;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.portal-ticket-item:hover {
+  border-color: rgba(244, 120, 32, 0.35);
+  background: rgba(244, 120, 32, 0.05);
+}
+
+.portal-ticket-item strong {
+  display: block;
+  font-family: "Jost", sans-serif;
+  font-size: 0.95rem;
+  color: #1a1719;
+  margin-bottom: 4px;
+}
+
+.portal-ticket-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: #6b6568;
+}
+
+.portal-ticket-thread {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(163, 136, 140, 0.14);
+}
+
+.portal-ticket-thread h4 {
+  font-family: "Gilda Display", serif;
+  color: #1a1719;
+  margin: 0 0 8px;
+}
+
+.portal-msg {
+  background: #faf7f5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(163, 136, 140, 0.1);
+}
+
+.portal-msg p {
+  margin: 4px 0;
+}
+
+.portal-msg small {
+  color: #6b6568;
+}
+
+.ayllu-portal-card .ayllu-btn--primary {
+  background: #f47820;
+  color: #fff;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 14px rgba(244, 120, 32, 0.25);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ayllu-portal-card .ayllu-btn--primary:hover:not([disabled]) {
+  background: #e06a18;
+  color: #fff;
+  transform: none;
+  box-shadow: 0 6px 18px rgba(244, 120, 32, 0.32);
+}
+
+.ayllu-portal-card .ayllu-btn--primary:focus-visible {
+  outline: 2px solid rgba(244, 120, 32, 0.45);
+  outline-offset: 2px;
+}

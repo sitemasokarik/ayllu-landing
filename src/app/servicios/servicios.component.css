@@ -1,0 +1,164 @@
+.ayllu-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.ayllu-service-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(26, 23, 25, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ayllu-service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(163, 136, 140, 0.16);
+}
+
+.ayllu-service-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #faf7f5;
+}
+
+.ayllu-service-card__media app-media-carousel {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayllu-service-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a3888c;
+  font-size: 2.5rem;
+}
+
+.ayllu-service-card__count {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  background: rgba(26, 23, 25, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.ayllu-service-card__body {
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.ayllu-service-card__body h3 {
+  font-family: "Gilda Display", serif;
+  font-size: 1.05rem !important;
+  margin: 0 0 0.65rem;
+  color: #1a1719;
+}
+
+.ayllu-service-card__body p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #6b6568;
+  margin: 0 0 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ayllu-service-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.service-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: rgba(26, 23, 25, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.service-modal__panel {
+  position: relative;
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(26, 23, 25, 0.2);
+}
+
+.service-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1719;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.service-modal__hero {
+  aspect-ratio: 16 / 9;
+  background: #f5f0ea;
+}
+
+.service-modal__hero app-media-carousel {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.service-modal__body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.service-modal__eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f47820;
+  margin-bottom: 0.35rem;
+}
+
+.service-modal__body h2 {
+  font-family: "Gilda Display", serif;
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+  color: #1a1719;
+}
+
+.service-modal__text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #6b6568;
+  margin: 0 0 1.25rem;
+  white-space: pre-line;
+}
+
+.service-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}

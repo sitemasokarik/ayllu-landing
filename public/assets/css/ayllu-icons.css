@@ -1,0 +1,88 @@
+/* Iconify — iconos SVG, tamaño equilibrado en todo el sitio */
+iconify-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+  line-height: 1;
+  font-size: 1.15em;
+}
+
+iconify-icon.ayllu-icon--xs { font-size: 0.95em; }
+iconify-icon.ayllu-icon--sm { font-size: 1.1em; }
+iconify-icon.ayllu-icon--md { font-size: 1.25em; }
+iconify-icon.ayllu-icon--lg { font-size: 1.45em; }
+
+.topbar iconify-icon,
+.contact-ft iconify-icon,
+.contact-intro iconify-icon {
+  font-size: 1.15em;
+  margin-right: 7px;
+  opacity: 0.92;
+}
+
+.contact-info iconify-icon {
+  font-size: 1.2em;
+}
+
+.ayllu-btn iconify-icon {
+  font-size: 1.2em;
+}
+
+.ayllu-marquee__track iconify-icon {
+  font-size: 0.9em;
+  margin-left: 10px;
+  opacity: 0.7;
+}
+
+.ayllu-about__value iconify-icon {
+  font-size: 1.25em;
+  color: var(--orange, #f47820);
+}
+
+.ayllu-pillar__icon iconify-icon {
+  font-size: 1.55rem;
+  color: #fff;
+}
+
+.ayllu-value-card__icon iconify-icon {
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.ayllu-contact-card iconify-icon,
+.ayllu-contact-card__icon iconify-icon {
+  font-size: 1.45rem;
+}
+
+.ayllu-card__tag iconify-icon {
+  font-size: 1.1em;
+}
+
+.wpo-site-footer .about-widget iconify-icon {
+  font-size: 1.25rem;
+}
+
+#navbar .menu-close iconify-icon {
+  font-size: 1.4rem;
+}
+
+.budget-block__head iconify-icon {
+  font-size: 1.2em;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.budget-locale-card__body iconify-icon,
+.budget-summary__item iconify-icon {
+  font-size: 1.1em;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.budget-tab iconify-icon,
+.budget-personal-card__icon iconify-icon {
+  font-size: 1.25em;
+}
+
+.budget-product-card__zoom iconify-icon {
+  font-size: 1.1em;
+}

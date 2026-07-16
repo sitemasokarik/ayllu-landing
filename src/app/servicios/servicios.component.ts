@@ -1,54 +1,81 @@
 import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { API } from '../config/api.config';
+import { parseMediaUrls } from '../shared/media.util';
+import { getPageBanner } from '../shared/landing-config.util';
+import { LandingConfigService } from '../shared/landing-config.service';
+import { MediaCarouselComponent } from '../shared/media-carousel/media-carousel.component';
 
 interface Servicio {
-  id: number;
+  eventoID: number;
   nombre: string;
   descripcion: string;
-  imagen: string;
-  url?: string;
+  imagenes: string[];
 }
 
 @Component({
   selector: 'app-servicios',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, RouterOutlet],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [CommonModule, HttpClientModule, RouterLink, MediaCarouselComponent],
   templateUrl: './servicios.component.html',
-  styleUrls: ['./servicios.component.css']
+  styleUrls: ['./servicios.component.css'],
 })
 export class ServiciosComponent implements OnInit {
   loading = true;
   servicios: Servicio[] = [];
-  private apiUrl = 'https://aylluperuback.premiumasp.net/api/v1/evento/getall';
+  bannerUrl = '/assets/images/banner_servicios.jpg';
+  detailServicio: Servicio | null = null;
+  showDetailModal = false;
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = `${API.evento}/getall`;
+
+  constructor(
+    private http: HttpClient,
+    private landingConfigService: LandingConfigService,
+  ) {}
 
   ngOnInit(): void {
+    this.landingConfigService.getConfig().subscribe((cfg) => {
+      this.bannerUrl = getPageBanner(cfg, 'servicios');
+    });
     this.loadServicios();
   }
 
-  getAllServicios(): Observable<Servicio[]> {
-    return this.http.get<Servicio[]>(this.apiUrl);
-  }
-  
   loadServicios(): void {
-    this.getAllServicios().subscribe({
-      next: (res: any) => {
-        this.servicios = (res.data || []).map((servicio: any) => {
-          servicio.imagen = servicio.fotos || '/assets/images/default.jpg';
-          return servicio;
-        });
-        console.log('Servicios asignados:', this.servicios);
+    this.http.get<any>(this.apiUrl).subscribe({
+      next: (res) => {
+        this.servicios = (res.data || [])
+          .filter((s: any) => s.estado !== false)
+          .map((s: any) => ({
+            eventoID: s.eventoID,
+            nombre: s.nombre,
+            descripcion: s.descripcion,
+            imagenes: parseMediaUrls(s.fotosUrls ?? s.fotos),
+          }));
         this.loading = false;
       },
-      error: err => {
-        console.error("Error al cargar servicios:", err);
+      error: () => {
         this.loading = false;
       },
     });
+  }
+
+  getPhotos(servicio: Servicio): string[] {
+    return servicio?.imagenes?.length ? servicio.imagenes : [];
+  }
+
+  openDetail(servicio: Servicio): void {
+    this.detailServicio = servicio;
+    this.showDetailModal = true;
+    document.body.style.overflow = 'hidden';
+  }
+
+  closeDetail(): void {
+    this.showDetailModal = false;
+    this.detailServicio = null;
+    document.body.style.overflow = '';
   }
 }

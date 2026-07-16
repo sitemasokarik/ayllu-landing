@@ -1,0 +1,97 @@
+<div class="ayllu-page">
+  <section class="ayllu-page-hero ayllu-page-hero--compact" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Portal cliente</span>
+      <h1 class="ayllu-page-hero__title">Crear cuenta</h1>
+      <p class="ayllu-page-hero__subtitle">Si ya cotizaste con tu DNI, al registrarte verás tu historial automáticamente.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Registro</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayllu-section ayllu-section--cream">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
+          <div class="ayllu-portal-card">
+            <div class="ayllu-portal-card__head">
+              <iconify-icon icon="solar:user-plus-rounded-bold" class="ayllu-portal-card__icon"></iconify-icon>
+              <h2>Tus datos</h2>
+              <p>Completa el formulario. Validamos que no existan DNI, correo o teléfono duplicados.</p>
+            </div>
+
+            <form class="ayllu-form ayllu-form--portal" #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-nombres">Nombres</label>
+                    <input id="reg-nombres" type="text" class="form-control" [(ngModel)]="nombres" name="nombres" #nombresCtrl="ngModel" required minlength="2" placeholder="Ej. Carlos Smith" [class.is-invalid]="(submitted || nombresCtrl.touched) && nombresCtrl.invalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || nombresCtrl.touched) && nombresCtrl.invalid">Ingresa tus nombres.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-apellidos">Apellidos</label>
+                    <input id="reg-apellidos" type="text" class="form-control" [(ngModel)]="apellidos" name="apellidos" #apellidosCtrl="ngModel" required minlength="2" placeholder="Ej. Martinez Meneses" [class.is-invalid]="(submitted || apellidosCtrl.touched) && apellidosCtrl.invalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || apellidosCtrl.touched) && apellidosCtrl.invalid">Ingresa tus apellidos.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-dni">DNI</label>
+                    <input id="reg-dni" type="text" class="form-control" [(ngModel)]="numeroDocumento" name="numeroDocumento" #docCtrl="ngModel" required maxlength="8" inputmode="numeric" placeholder="8 dígitos" [class.is-invalid]="(submitted || docCtrl.touched) && docInvalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || docCtrl.touched) && docInvalid">El DNI debe tener 8 dígitos.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-telefono">Teléfono</label>
+                    <input id="reg-telefono" type="tel" class="form-control" [(ngModel)]="telefono" name="telefono" #telCtrl="ngModel" required maxlength="9" inputmode="numeric" placeholder="9XXXXXXXX" [class.is-invalid]="(submitted || telCtrl.touched) && telefonoInvalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || telCtrl.touched) && telefonoInvalid">Celular peruano válido (9 dígitos, empieza con 9).</p>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-email">Correo electrónico</label>
+                    <input id="reg-email" type="email" class="form-control" [(ngModel)]="email" name="email" #emailCtrl="ngModel" required email autocomplete="email" placeholder="tu@correo.com" [class.is-invalid]="(submitted || emailCtrl.touched) && emailCtrl.invalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || emailCtrl.touched) && emailCtrl.errors?.['email']">Correo inválido.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-password">Contraseña</label>
+                    <div class="ayllu-password-field">
+                      <input id="reg-password" [type]="showPassword ? 'text' : 'password'" class="form-control" [(ngModel)]="password" name="password" #passwordCtrl="ngModel" required minlength="6" autocomplete="new-password" [class.is-invalid]="(submitted || passwordCtrl.touched) && passwordCtrl.invalid" />
+                      <button type="button" class="ayllu-password-field__toggle" (click)="togglePassword()" tabindex="-1">
+                        <iconify-icon [icon]="showPassword ? 'solar:eye-closed-bold' : 'solar:eye-bold'"></iconify-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="ayllu-field">
+                    <label class="ayllu-field__label" for="reg-confirm">Confirmar contraseña</label>
+                    <input id="reg-confirm" type="password" class="form-control" [(ngModel)]="confirmPassword" name="confirmPassword" #confirmCtrl="ngModel" required [class.is-invalid]="(submitted || confirmCtrl.touched) && confirmInvalid" />
+                    <p class="ayllu-field__error" *ngIf="(submitted || confirmCtrl.touched) && confirmInvalid">Las contraseñas no coinciden.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ayllu-alert ayllu-alert--error" *ngIf="error"><iconify-icon icon="solar:danger-circle-bold"></iconify-icon><span>{{ error }}</span></div>
+              <div class="ayllu-alert ayllu-alert--success" *ngIf="success"><iconify-icon icon="solar:check-circle-bold"></iconify-icon><span>{{ success }}</span></div>
+
+              <button type="submit" class="ayllu-btn ayllu-btn--primary w-100 mt-2" [disabled]="loading">
+                {{ loading ? 'Registrando...' : 'Crear mi cuenta' }}
+              </button>
+            </form>
+
+            <p class="ayllu-portal-card__footer">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión aquí</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

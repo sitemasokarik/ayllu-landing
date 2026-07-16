@@ -1,6 +1,165 @@
-a{
-        text-decoration: none !important;
+a {
+  text-decoration: none !important;
 }
-.btn_presupuestador{
-        padding: 11px 21px;
+
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-auth__btn {
+  white-space: nowrap;
+  padding: 7px 14px !important;
+  font-size: 0.74rem !important;
+  gap: 5px !important;
+}
+
+.header-auth__btn iconify-icon {
+  font-size: 1.05rem;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-user__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.header-user__link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.header-user__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Jost", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: linear-gradient(135deg, #f47820, #e05a10);
+}
+
+.header-user__label {
+  font-family: "Jost", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
+}
+
+.header-user__logout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.header-user__logout:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.header-user__logout iconify-icon {
+  font-size: 1.1rem;
+}
+
+.header-cta {
+  white-space: nowrap;
+}
+
+.wpo-site-header .header-auth .ayllu-btn--outline {
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.wpo-site-header .header-auth .ayllu-btn--outline:hover {
+  background: var(--white, #fff);
+  color: var(--dark, #1a1719);
+  border-color: var(--white, #fff);
+}
+
+.header-mobile-user span {
+  color: var(--orange, #f47820);
+  font-weight: 600;
+}
+
+/* Nav oscuro cuando el cliente está logueado */
+.wpo-site-header.is-cliente-logueado {
+  background: #141214;
+}
+
+.wpo-site-header.is-cliente-logueado .topbar {
+  background: #0f0e10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wpo-site-header.is-cliente-logueado .topbar,
+.wpo-site-header.is-cliente-logueado .topbar a,
+.wpo-site-header.is-cliente-logueado .topbar li {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.wpo-site-header.is-cliente-logueado .navigation,
+.wpo-site-header.is-cliente-logueado .navigation.sticky-on {
+  background: #141214 !important;
+}
+
+.wpo-site-header.is-cliente-logueado .navigation::before {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 991px) {
+  .header-right {
+    gap: 6px;
+  }
+
+  .header-cta {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    font-size: 0.82rem !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header-user__label {
+    display: none;
+  }
+
+  .header-user__link {
+    padding: 4px;
+  }
 }

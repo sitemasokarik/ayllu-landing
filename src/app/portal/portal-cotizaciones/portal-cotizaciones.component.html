@@ -1,0 +1,307 @@
+<div class="portal-state portal-state--loading" *ngIf="loading">
+  <div class="portal-state__spinner"></div>
+  <p>Cargando tus cotizaciones...</p>
+</div>
+
+<div class="ayllu-alert ayllu-alert--error" *ngIf="error">{{ error }}</div>
+<div class="ayllu-alert ayllu-alert--success" *ngIf="pagoSuccess">{{ pagoSuccess }}</div>
+
+<div class="portal-state" *ngIf="!loading && !error && cotizaciones.length === 0">
+  <div class="portal-state__icon">
+    <iconify-icon icon="solar:document-text-bold"></iconify-icon>
+  </div>
+  <h3>Sin cotizaciones aún</h3>
+  <p>Cuando uses el presupuestador con tu DNI, tus cotizaciones aparecerán aquí automáticamente.</p>
+  <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm">Cotizar un evento</a>
+</div>
+
+<div class="portal-cotizaciones" *ngIf="!loading && cotizaciones.length">
+  <div class="portal-cotizaciones__toolbar">
+    <div>
+      <h2 class="portal-cotizaciones__title">Historial de cotizaciones</h2>
+      <p class="portal-cotizaciones__subtitle">Resumen de tus solicitudes registradas con tu DNI.</p>
+    </div>
+    <span class="portal-cotizaciones__count">{{ cotizaciones.length }} cotización{{ cotizaciones.length === 1 ? '' : 'es' }}</span>
+  </div>
+
+  <div class="portal-table-shell">
+    <div class="portal-table-wrap">
+      <table class="portal-table">
+        <thead>
+          <tr>
+            <th>Local</th>
+            <th>Evento</th>
+            <th>Fecha evento</th>
+            <th class="col-num">Invitados</th>
+            <th class="col-num">Total estimado</th>
+            <th class="col-status">Estado</th>
+            <th class="col-actions">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of cotizaciones; let i = index" [class.is-alt]="i % 2 === 1">
+            <td><span class="portal-table__local">{{ c.localNombre }}</span></td>
+            <td><span class="portal-table__muted">{{ c.eventoNombre || '—' }}</span></td>
+            <td>
+              <span class="portal-table__date portal-table__date--reserved" *ngIf="c.fechaReservada">
+                {{ c.fechaReservada | date:'dd/MM/yyyy' }}
+                <small>Reservada</small>
+              </span>
+              <span class="portal-table__date" *ngIf="!c.fechaReservada && c.fechaTentativaOpcional">
+                {{ c.fechaTentativa | date:'dd/MM/yyyy' }} / {{ c.fechaTentativaOpcional | date:'dd/MM/yyyy' }}
+              </span>
+              <span class="portal-table__date" *ngIf="!c.fechaReservada && !c.fechaTentativaOpcional">
+                {{ c.fechaTentativa | date:'dd/MM/yyyy' }}
+              </span>
+            </td>
+            <td class="col-num">{{ c.numeroInvitados | number }}</td>
+            <td class="col-num"><span class="portal-table__total">S/ {{ getTotal(c) | number:'1.2-2' }}</span></td>
+            <td class="col-status">
+              <span class="portal-table__estado" [ngClass]="getEstadoClass(c.estadoCotizacion)">{{ c.estadoCotizacion }}</span>
+            </td>
+            <td class="col-actions">
+              <div class="portal-actions">
+                <button type="button" class="portal-btn-action" (click)="abrirDetalle(c)">Ver</button>
+                <button type="button" class="portal-btn-action portal-btn-action--outline" (click)="descargarPdf(c)">PDF</button>
+                <button type="button" class="portal-btn-pagar" *ngIf="c.puedePagar" (click)="abrirPago(c)">
+                  Pagar adelanto
+                </button>
+                <span class="portal-table__muted" *ngIf="c.voucherPendiente">En revisión</span>
+                <span class="portal-table__muted portal-table__muted--warn" *ngIf="!c.voucherPendiente && c.ultimoVoucherEstado === 'Rechazado' && c.puedePagar">Voucher rechazado</span>
+                <span class="portal-table__muted" *ngIf="c.estadoCotizacion === 'Evento' && !c.puedePagar && !c.voucherPendiente">Confirmado</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="portal-pago-modal portal-pago-modal--wide" *ngIf="showDetalleModal">
+  <div class="portal-pago-modal__backdrop" (click)="cerrarDetalle()"></div>
+  <div class="portal-pago-modal__dialog" role="dialog" aria-modal="true">
+    <header class="portal-pago-modal__head">
+      <h3>Detalle de cotización</h3>
+      <button type="button" class="portal-pago-modal__close" (click)="cerrarDetalle()">×</button>
+    </header>
+
+    <div class="portal-pago-modal__body" *ngIf="selectedCotizacion">
+      <div class="portal-state portal-state--loading" *ngIf="detalleLoading">
+        <div class="portal-state__spinner"></div>
+        <p>Cargando detalle...</p>
+      </div>
+
+      <div class="ayllu-alert ayllu-alert--error" *ngIf="detalleError">{{ detalleError }}</div>
+
+      <ng-container *ngIf="!detalleLoading && detalle">
+        <div class="portal-detalle__hero">
+          <div>
+            <span class="portal-table__estado" [ngClass]="getEstadoClass(detalle.estadoCotizacion)">{{ detalle.estadoCotizacion }}</span>
+            <h4 class="portal-detalle__local">{{ detalle.localNombre }}</h4>
+            <p class="portal-detalle__meta">
+              {{ detalle.eventoNombre || 'Evento' }} ·
+              <span *ngIf="detalle.fechaReservada">Fecha reservada: {{ detalle.fechaReservada | date:'dd/MM/yyyy' }}</span>
+              <span *ngIf="!detalle.fechaReservada">
+                {{ detalle.fechaTentativa | date:'dd/MM/yyyy' }}
+                <span *ngIf="detalle.fechaTentativaOpcional"> / {{ detalle.fechaTentativaOpcional | date:'dd/MM/yyyy' }}</span>
+              </span>
+            </p>
+          </div>
+          <div class="portal-detalle__total">
+            <span>Total estimado</span>
+            <strong>S/ {{ getDetalleTotal() | number:'1.2-2' }}</strong>
+          </div>
+        </div>
+
+        <div class="portal-detalle__grid">
+          <section class="portal-detalle__card">
+            <h5>Evento</h5>
+            <ul>
+              <li><strong>Invitados:</strong> {{ detalle.numeroInvitados | number }}</li>
+              <li><strong>Local:</strong> {{ detalle.localNombre }}</li>
+              <li *ngIf="detalle.fechaReservada"><strong>Fecha reservada:</strong> {{ detalle.fechaReservada | date:'dd/MM/yyyy' }}</li>
+              <li *ngIf="!detalle.fechaReservada && detalle.fechaTentativa"><strong>Fecha tentativa:</strong> {{ detalle.fechaTentativa | date:'dd/MM/yyyy' }}<span *ngIf="detalle.fechaTentativaOpcional"> / {{ detalle.fechaTentativaOpcional | date:'dd/MM/yyyy' }}</span></li>
+              <li *ngIf="detalle.localDireccion"><strong>Dirección:</strong> {{ detalle.localDireccion }}</li>
+              <li *ngIf="detalle.fechaContacto"><strong>Contacto:</strong> {{ detalle.fechaContacto | date:'dd/MM/yyyy' }}</li>
+            </ul>
+          </section>
+
+          <section class="portal-detalle__card">
+            <h5>Resumen económico</h5>
+            <ul>
+              <li><strong>Tarifa menú / invitado:</strong> S/ {{ detalle.tarifaMenuPorInvitado | number:'1.2-2' }}</li>
+              <li><strong>Subtotal menú:</strong> S/ {{ detalle.subtotalMenu | number:'1.2-2' }}</li>
+              <li><strong>Alquiler local:</strong> S/ {{ detalle.localPrecioAlquiler | number:'1.2-2' }}</li>
+              <li><strong>Garantía:</strong> S/ {{ detalle.garantia | number:'1.2-2' }}</li>
+              <li><strong>Total evento:</strong> S/ {{ detalle.totalEvento | number:'1.2-2' }}</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="portal-detalle__card" *ngIf="detalleMenuSections.length">
+          <h5>Menú seleccionado</h5>
+          <div class="portal-detalle__menu" *ngFor="let section of detalleMenuSections">
+            <h6>{{ section.title }}</h6>
+            <ul>
+              <li *ngFor="let item of section.items">{{ item }}</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="portal-detalle__card" *ngIf="detalleServicios.length">
+          <h5>Servicios adicionales</h5>
+          <ul>
+            <li *ngFor="let s of detalleServicios">{{ s }}</li>
+          </ul>
+        </section>
+
+        <section class="portal-detalle__card" *ngIf="detalle.observacion">
+          <h5>Observaciones</h5>
+          <p>{{ detalle.observacion }}</p>
+        </section>
+
+        <div class="portal-pago-modal__actions">
+          <button type="button" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm" (click)="cerrarDetalle()">Cerrar</button>
+          <button type="button" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm" [disabled]="pdfLoading" (click)="descargarPdf()">
+            {{ pdfLoading ? 'Generando PDF...' : 'Descargar PDF' }}
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<div class="portal-pago-modal" *ngIf="showPagoModal">
+  <div class="portal-pago-modal__backdrop" (click)="cerrarPago()"></div>
+  <div class="portal-pago-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="portal-pago-title">
+    <header class="portal-pago-modal__head">
+      <div>
+        <p class="portal-pago-modal__eyebrow">Reserva segura</p>
+        <h3 id="portal-pago-title">Pagar adelanto para reservar</h3>
+      </div>
+      <button type="button" class="portal-pago-modal__close" (click)="cerrarPago()" aria-label="Cerrar">×</button>
+    </header>
+
+    <div class="portal-pago-modal__body" *ngIf="selectedCotizacion">
+      <div class="portal-pago-modal__hero">
+        <div>
+          <p class="portal-pago-modal__hero-local">{{ selectedCotizacion.localNombre }}</p>
+          <p class="portal-pago-modal__hero-meta" *ngIf="!tieneDosFechas(selectedCotizacion)">
+            Fecha tentativa: {{ selectedCotizacion.fechaTentativa | date:'dd/MM/yyyy' }}
+          </p>
+          <p class="portal-pago-modal__hero-meta" *ngIf="tieneDosFechas(selectedCotizacion)">
+            Tienes 2 fechas tentativas · elige una para reservar
+          </p>
+        </div>
+        <div class="portal-pago-modal__hero-amount">
+          <span>Adelanto</span>
+          <strong>S/ {{ montoAdelantoReserva | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <p class="portal-pago-modal__secure-note">
+        <iconify-icon icon="solar:shield-check-bold"></iconify-icon>
+        Pago verificado por nuestro equipo. Tus datos se procesan de forma segura.
+      </p>
+
+      <div class="portal-pago-modal__fecha-reserva" *ngIf="tieneDosFechas(selectedCotizacion)">
+        <div class="portal-pago-modal__section-head">
+          <span class="portal-pago-modal__step">1</span>
+          <div>
+            <h4>¿Qué fecha deseas reservar?</h4>
+            <p class="portal-pago-modal__hint">Selecciona una opción. El adelanto confirma solo esa fecha.</p>
+          </div>
+        </div>
+        <div class="portal-pago-modal__fecha-grid">
+          <label
+            class="portal-pago-modal__fecha-card"
+            *ngFor="let fecha of getFechasDisponibles(selectedCotizacion)"
+            [class.is-selected]="fechaReservadaElegida === fecha"
+          >
+            <input type="radio" name="fechaReservada" [value]="fecha" [(ngModel)]="fechaReservadaElegida" />
+            <span class="portal-pago-modal__fecha-card-badge">Fecha tentativa</span>
+            <strong>{{ formatFechaLabel(fecha) }}</strong>
+          </label>
+        </div>
+      </div>
+
+      <div class="portal-pago-modal__section-head portal-pago-modal__section-head--compact">
+        <span class="portal-pago-modal__step">{{ tieneDosFechas(selectedCotizacion) ? '2' : '1' }}</span>
+        <div>
+          <h4>Elige cómo pagar</h4>
+          <p class="portal-pago-modal__hint">Transferencia con voucher o tarjeta con Mercado Pago.</p>
+        </div>
+      </div>
+
+      <div class="portal-pago-tabs mb-16">
+        <button type="button" class="ayllu-btn ayllu-btn--sm" [class.ayllu-btn--primary]="pagoTab === 'voucher'" [class.ayllu-btn--outline]="pagoTab !== 'voucher'" (click)="pagoTab = 'voucher'">Transferencia / voucher</button>
+        <button type="button" class="ayllu-btn ayllu-btn--sm" [class.ayllu-btn--primary]="pagoTab === 'tarjeta'" [class.ayllu-btn--outline]="pagoTab !== 'tarjeta'" (click)="pagoTab = 'tarjeta'">Tarjeta (Mercado Pago)</button>
+      </div>
+
+      <div class="portal-pago-modal__medios" *ngIf="mediosPago && pagoTab === 'voucher'">
+        <h4>Datos para transferir</h4>
+
+        <div class="portal-pago-modal__cuenta" *ngFor="let cuenta of mediosPago.cuentasPago || []">
+          <h5>{{ cuenta.alias || 'Cuenta' }}</h5>
+          <ul>
+            <li *ngIf="cuenta.bancoNombre"><strong>Banco:</strong> {{ cuenta.bancoNombre }}</li>
+            <li *ngIf="cuenta.numeroCuenta"><strong>Cuenta:</strong> {{ cuenta.numeroCuenta }}</li>
+            <li *ngIf="cuenta.cci"><strong>CCI:</strong> {{ cuenta.cci }}</li>
+            <li *ngIf="cuenta.yapeNumero"><strong>Yape:</strong> {{ cuenta.yapeNumero }}</li>
+            <li *ngIf="cuenta.plinNumero"><strong>Plin:</strong> {{ cuenta.plinNumero }}</li>
+          </ul>
+        </div>
+
+        <ul *ngIf="!mediosPago.cuentasPago?.length">
+          <li *ngIf="mediosPago.bancoNombre"><strong>Banco:</strong> {{ mediosPago.bancoNombre }}</li>
+          <li *ngIf="mediosPago.numeroCuenta"><strong>Cuenta:</strong> {{ mediosPago.numeroCuenta }}</li>
+          <li *ngIf="mediosPago.cci"><strong>CCI:</strong> {{ mediosPago.cci }}</li>
+          <li *ngIf="mediosPago.yapeNumero"><strong>Yape:</strong> {{ mediosPago.yapeNumero }}</li>
+          <li *ngIf="mediosPago.plinNumero"><strong>Plin:</strong> {{ mediosPago.plinNumero }}</li>
+          <li *ngIf="mediosPago.ruc"><strong>RUC:</strong> {{ mediosPago.ruc }}</li>
+        </ul>
+        <p *ngIf="mediosPago.instruccionesPago">{{ mediosPago.instruccionesPago }}</p>
+        <img *ngIf="mediosPago.qrPagoUrl" [src]="assetUrl(mediosPago.qrPagoUrl)" alt="QR de pago" class="portal-pago-modal__qr" />
+      </div>
+
+      <div class="portal-pago-modal__form" *ngIf="pagoTab === 'voucher'">
+        <div class="portal-pago-modal__monto-fijo">
+          <label>Adelanto a pagar</label>
+          <div class="portal-pago-modal__monto-valor">S/ {{ montoAdelantoReserva | number:'1.2-2' }}</div>
+          <p class="portal-pago-modal__hint">Monto fijo de reserva. Transfiere exactamente este importe.</p>
+        </div>
+
+        <label>Comprobante de transferencia (imagen o PDF)</label>
+        <input type="file" class="form-control portal-pago-modal__file" accept=".jpg,.jpeg,.png,.webp,.pdf" (change)="onVoucherSelected($event)" />
+
+        <label>Observación (opcional)</label>
+        <textarea class="form-control portal-pago-modal__textarea" rows="2" [(ngModel)]="voucherObservacion" placeholder="Ej.: transferí desde BCP a las 10:30"></textarea>
+      </div>
+
+      <div class="portal-pago-modal__form portal-pago-modal__form--tarjeta" *ngIf="pagoTab === 'tarjeta'">
+        <div class="portal-pago-modal__monto-fijo">
+          <label>Adelanto a pagar</label>
+          <div class="portal-pago-modal__monto-valor">S/ {{ montoAdelantoReserva | number:'1.2-2' }}</div>
+        </div>
+        <p class="portal-pago-modal__tarjeta-copy">
+          Serás redirigido al checkout seguro de Mercado Pago. Al aprobarse el pago, reservarás
+          <strong *ngIf="fechaReservadaElegida">{{ formatFechaLabel(fechaReservadaElegida) }}</strong>
+          <strong *ngIf="!fechaReservadaElegida && selectedCotizacion?.fechaTentativa">{{ selectedCotizacion.fechaTentativa | date:'dd/MM/yyyy' }}</strong>.
+        </p>
+      </div>
+
+      <div class="ayllu-alert ayllu-alert--error" *ngIf="pagoError">{{ pagoError }}</div>
+
+      <div class="portal-pago-modal__actions">
+        <button type="button" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm" (click)="cerrarPago()">Cancelar</button>
+        <button type="button" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm" *ngIf="pagoTab === 'voucher'" [disabled]="pagoLoading" (click)="enviarVoucher()">
+          {{ pagoLoading ? 'Enviando...' : 'Enviar comprobante' }}
+        </button>
+        <button type="button" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm" *ngIf="pagoTab === 'tarjeta'" [disabled]="mpLoading" (click)="pagarConMercadoPago()">
+          {{ mpLoading ? 'Redirigiendo...' : 'Pagar con tarjeta' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

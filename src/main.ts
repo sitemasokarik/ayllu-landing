@@ -1,18 +1,23 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app/app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import Iconify from '@iconify/iconify';
+import { ClienteTokenInterceptor } from './interceptors/cliente-token.interceptor';
+import { provideSwalTypographyFix } from './app/shared/swal-typography.fix';
 
-export const appConfig = {
+bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes),
-    provideHttpClient(),  // ✅ Provee HttpClient a todos los standalone components
-    provideAnimations()   // Opcional
-  ]
-};
-
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        scrollPositionRestoration: 'top',
+        anchorScrolling: 'enabled',
+      })
+    ),
+    provideHttpClient(withInterceptors([ClienteTokenInterceptor])),
+    provideAnimations(),
+    provideSwalTypographyFix(),
+  ],
+}).catch((err) => console.error(err));

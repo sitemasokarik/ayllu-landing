@@ -1,112 +1,108 @@
-  
+<div class="ayllu-page">
 
-        <!-- Banner -->
-        <section  class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_contacto.jpg);">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-xs-12">
-                        <div class="wpo-breadcumb-wrap">
-                            <h2>Contáctanos</h2>
-                            <!-- <ol class="wpo-breadcumb-wrap">
-                                <li><a href="index">Inicio</a></li>
-                                <li>Contáctanos</li>
-                            </ol> -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-<!-- Info de contacto -->
-<section class="wpo-contact-pg-section section-padding">
-  <div class="container">
-    <div class="row">
-      <div class="col col-lg-10 offset-lg-1">
-
-        <!-- Información de la empresa -->
-        <div class="office-info">
-          <div class="row">
-            <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-              <div class="office-info-item">
-                <div class="office-info-icon"><i class="fi flaticon-maps-and-flags"></i></div>
-                <div class="office-info-text">
-                  <h2>Dirección</h2>
-                  <p>{{ empresa.direccion }}</p>
-                </div>
-              </div>
-            </div>
-            <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-              <div class="office-info-item">
-                <div class="office-info-icon"><i class="fi flaticon-email"></i></div>
-                <div class="office-info-text">
-                  <h2>Correo</h2>
-                  <p>{{ empresa.email }}</p>
-                </div>
-              </div>
-            </div>
-            <div class="col col-xl-4 col-lg-6 col-md-6 col-12">
-              <div class="office-info-item">
-                <div class="office-info-icon"><i class="fi flaticon-phone-call"></i></div>
-                <div class="office-info-text">
-                  <h2>Teléfono</h2>
-                  <p>{{ empresa.whatsApp }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Formulario o mensaje de éxito -->
-        <div class="wpo-contact-form-area">
-          
-          <!-- Mensaje de éxito grande -->
-          <div *ngIf="successMessage" class="success-fullscreen">
-            <h1>{{ successMessage }}</h1>
-            <p>Gracias por contactarnos. Nos pondremos en contacto contigo pronto.</p>
-          </div>
-
-          <!-- Formulario solo si no hay éxito -->
-          <form *ngIf="!successMessage" (ngSubmit)="enviarContacto()" #contactForm="ngForm">
-            <div><input type="text" class="form-control" name="name" placeholder="Tu nombre*" [(ngModel)]="contacto.nombreCompleto" required></div>
-            <div><input type="email" class="form-control" name="email" placeholder="Tu correo*" [(ngModel)]="contacto.correo" required></div>
-            <div><input type="text" class="form-control" name="phone" placeholder="Teléfono" [(ngModel)]="contacto.telefono"></div>
-            <div>
-              <select name="service" class="form-control" [(ngModel)]="contacto.servicio" required>
-                <option disabled selected>Servicio de interés</option>
-                <option>Organización de eventos</option>
-                <option>Locales</option>
-                <option>Catering</option>
-                <option>Decoración</option>
-                <option>Otros</option>
-              </select>
-            </div>
-            <div class="fullwidth">
-              <textarea class="form-control" name="note" placeholder="Mensaje..." [(ngModel)]="contacto.mensaje" required></textarea>
-            </div>
-            <div class="submit-area">
-              <button type="submit" class="theme-btn-s4" [disabled]="submitting">Enviar</button>
-              <div id="loader" *ngIf="submitting"><i class="ti-reload"></i></div>
-            </div>
-            <div class="clearfix error-handling-messages">
-              <div id="error" *ngIf="errorMessage">{{ errorMessage }}</div>
-            </div>
-          </form>
-          
-        </div>
-
+  <section class="ayllu-page-hero" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Hablemos</span>
+      <h1 class="ayllu-page-hero__title">Contáctanos</h1>
+      <p class="ayllu-page-hero__subtitle">Estamos listos para escuchar tu idea y hacerla realidad.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Contáctanos</span>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="ayllu-section ayllu-section--cream">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
 
-        <!-- end wpo-contact-pg-section -->
-
-        <!--  Mapa -->
-        <section class="wpo-contact-map-section">
-            <h2 class="hidden">Mapa</h2>
-            <div class="wpo-contact-map">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.851942239004!2d-77.03528992401385!3d-12.046373842434975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b42c3fbd23%3A0x6f3b44b5378b0f5f!2sJir%C3%B3n%20de%20la%20Uni%C3%B3n%20364%2C%20Lima%2C%20Per%C3%BA!5e0!3m2!1ses-419!2spe!4v1695754000000" allowfullscreen></iframe>
+          <ng-container *ngIf="empresaService.empresa$ | async as empresa; else loadingTpl">
+            <div class="ayllu-contact-grid">
+              <div class="ayllu-contact-card" *ngIf="empresa.direccion">
+                <div class="ayllu-contact-card__icon">
+                  <iconify-icon icon="solar:map-point-bold"></iconify-icon>
+                </div>
+                <h3>Dirección</h3>
+                <p>{{ empresa.direccion }}</p>
+              </div>
+              <div class="ayllu-contact-card" *ngIf="empresa.email">
+                <div class="ayllu-contact-card__icon">
+                  <iconify-icon icon="solar:letter-bold"></iconify-icon>
+                </div>
+                <h3>Correo</h3>
+                <p><a [href]="'mailto:' + empresa.email">{{ empresa.email }}</a></p>
+              </div>
+              <div class="ayllu-contact-card" *ngIf="empresaService.getTelefono(empresa) as tel">
+                <div class="ayllu-contact-card__icon">
+                  <iconify-icon icon="solar:phone-bold"></iconify-icon>
+                </div>
+                <h3>Teléfono</h3>
+                <p><a [href]="'tel:' + tel">{{ tel }}</a></p>
+              </div>
             </div>
-        </section>
-        <!-- end wpo-contact-map -->
+
+            <div class="ayllu-form">
+              <div *ngIf="successMessage" class="ayllu-success">
+                <div class="ayllu-success__icon">✓</div>
+                <h2>{{ successMessage }}</h2>
+                <p>Gracias por contactarnos. Nos pondremos en contacto contigo pronto.</p>
+              </div>
+
+              <form *ngIf="!successMessage" (ngSubmit)="enviarContacto()" #contactForm="ngForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" name="nombreCompleto"
+                      [(ngModel)]="contacto.nombreCompleto" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Correo</label>
+                    <input type="email" class="form-control" name="correo"
+                      [(ngModel)]="contacto.correo" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" name="telefono"
+                      [(ngModel)]="contacto.telefono">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Servicio de interés</label>
+                    <select name="service" class="form-control w-100" [(ngModel)]="contacto.servicio" required>
+                      <option value="">Selecciona un servicio</option>
+                      <option value="Bodas">Bodas</option>
+                      <option value="Quinceaños">Quinceaños</option>
+                      <option value="Corporativo">Corporativo</option>
+                      <option value="Otros">Otros</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Mensaje</label>
+                    <textarea class="form-control" rows="5" name="mensaje"
+                      [(ngModel)]="contacto.mensaje" required></textarea>
+                  </div>
+                  <div class="col-12">
+                    <div class="ayllu-alert ayllu-alert--error" *ngIf="errorMessage">{{ errorMessage }}</div>
+                    <button type="submit" class="ayllu-btn ayllu-btn--primary" [disabled]="submitting || contactForm.invalid">
+                      {{ submitting ? 'Enviando...' : 'Enviar mensaje' }}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </ng-container>
+
+          <ng-template #loadingTpl>
+            <div class="ayllu-page-loading">
+              <div class="ayllu-page-loading__spinner"></div>
+              <p>Cargando información...</p>
+            </div>
+          </ng-template>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

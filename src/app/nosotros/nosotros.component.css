@@ -1,0 +1,22 @@
+.ayllu-about-split__collage {
+  box-shadow: 0 20px 56px rgba(26, 23, 25, 0.1);
+}
+
+.ayllu-about-split__collage-section {
+  margin-top: 48px;
+}
+
+.ayllu-about-split__collage-section h3 {
+  font-family: "Gilda Display", serif;
+  font-size: 1.35rem;
+  margin: 0 0 20px;
+  color: #1a1719;
+}
+
+@media (max-width: 991px) {
+  .ayllu-about-split {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+}

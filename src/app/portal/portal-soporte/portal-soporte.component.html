@@ -1,0 +1,53 @@
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="ayllu-portal-card">
+      <h3>Nuevo ticket</h3>
+      <p class="ayllu-field__hint">Contacta a ventas o soporte sobre tus cotizaciones.</p>
+      <div class="ayllu-field"><label class="ayllu-field__label">Título</label><input class="form-control" [(ngModel)]="titulo" /></div>
+      <div class="ayllu-field"><label class="ayllu-field__label">Destino</label>
+        <select class="form-control" [(ngModel)]="destino">
+          <option value="ventas">Ventas</option>
+          <option value="soporte">Soporte</option>
+        </select>
+      </div>
+      <div class="ayllu-field" *ngIf="cotizaciones.length">
+        <label class="ayllu-field__label">Cotización relacionada (opcional)</label>
+        <select class="form-control" [(ngModel)]="cotizacionID">
+          <option [ngValue]="null">Ninguna</option>
+          <option *ngFor="let c of cotizaciones" [ngValue]="c.cotizacionID">
+            {{ c.localNombre }} · {{ c.fechaTentativa | date:'dd/MM/yyyy' }}
+          </option>
+        </select>
+      </div>
+      <div class="ayllu-field"><label class="ayllu-field__label">Mensaje</label><textarea class="form-control" rows="4" [(ngModel)]="descripcion"></textarea></div>
+      <div class="ayllu-alert ayllu-alert--error" *ngIf="error">{{ error }}</div>
+      <div class="ayllu-alert ayllu-alert--success" *ngIf="success">{{ success }}</div>
+      <button class="ayllu-btn ayllu-btn--primary w-100" (click)="crearTicket()" [disabled]="creating">{{ creating ? 'Enviando...' : 'Enviar ticket' }}</button>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="ayllu-portal-card">
+      <h3>Mis tickets</h3>
+      <div *ngIf="loading">Cargando...</div>
+      <div class="portal-ticket-list" *ngIf="!loading && tickets.length">
+        <button type="button" class="portal-ticket-item" *ngFor="let t of tickets" (click)="verTicket(t.ticketID)">
+          <strong>#{{ t.ticketID }} - {{ t.titulo }}</strong>
+          <span>{{ t.estadoTicket }} · {{ t.fechaCreacion | date:'dd/MM/yyyy' }}</span>
+        </button>
+      </div>
+      <p *ngIf="!loading && !tickets.length">No tienes tickets aún.</p>
+
+      <div class="portal-ticket-thread" *ngIf="selectedTicket">
+        <h4>{{ selectedTicket.titulo }}</h4>
+        <p class="ayllu-field__hint">{{ selectedTicket.descripcion }}</p>
+        <div class="portal-msg" *ngFor="let m of selectedTicket.mensajes">
+          <strong>{{ m.autorNombre }}</strong>
+          <p>{{ m.mensaje }}</p>
+          <small>{{ m.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+        <div class="ayllu-field mt-3"><textarea class="form-control" rows="2" [(ngModel)]="nuevoMensaje" placeholder="Escribe una respuesta..."></textarea></div>
+        <button class="ayllu-btn ayllu-btn--outline mt-2" (click)="enviarMensaje()">Enviar mensaje</button>
+      </div>
+    </div>
+  </div>
+</div>

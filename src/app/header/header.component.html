@@ -1,99 +1,247 @@
 <header id="header">
-  <div class="wpo-site-header wpo-header-style-2">
+
+  <div class="wpo-site-header wpo-header-style-2" [class.is-cliente-logueado]="clienteLogueado">
+
     <!-- topbar -->
+
     <div class="topbar">
+
       <h2 class="hidden">some</h2>
+
       <div class="container-fluid">
+
         <div class="row">
+
           <div class="col col-lg-7 col-md-12 col-12">
+
             <div class="contact-intro">
+
               <ul>
-                <li><i class="fi flaticon-email"></i> {{ empresa?.email }}</li>
-                <li><i class="fi flaticon-phone-call"></i> {{ empresa?.telefono }}</li>
-                <li><i class="fi flaticon-maps-and-flags"></i> {{ empresa?.direccion }}</li>
+
+                <li *ngIf="empresa?.email">
+                  <a [href]="'mailto:' + empresa.email">
+                    <iconify-icon icon="solar:letter-bold"></iconify-icon> {{ empresa.email }}
+                  </a>
+                </li>
+
+                <li *ngIf="empresaService.getTelefono(empresa)">
+                  <a [href]="'tel:' + empresaService.getTelefono(empresa)">
+                    <iconify-icon icon="solar:phone-bold"></iconify-icon> {{ empresaService.getTelefono(empresa) }}
+                  </a>
+                </li>
+
+                <li *ngIf="empresa?.direccion">
+                  <iconify-icon icon="solar:map-point-bold"></iconify-icon> {{ empresa.direccion }}
+                </li>
+
               </ul>
+
             </div>
+
           </div>
+
           <div class="col col-lg-5 col-md-12 col-12">
+
             <div class="contact-info">
+
               <ul>
-                <li><a href="{{ empresa.facebook }}" target="_blank">
-                  <i class="fi flaticon-facebook-app-symbol"></i></a>
+
+                <li *ngIf="empresa?.facebook">
+                  <a [href]="empresa.facebook" target="_blank" rel="noopener">
+                    <iconify-icon icon="mdi:facebook"></iconify-icon></a>
                 </li>
-                <li><a href="{{ empresa.instagram }}" target="_blank">
-                  <i class="fi flaticon-instagram-1"></i></a>
+
+                <li *ngIf="empresa?.instagram">
+                  <a [href]="empresa.instagram" target="_blank" rel="noopener">
+                    <iconify-icon icon="mdi:instagram"></iconify-icon></a>
                 </li>
+
               </ul>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
 
+
+
     <nav class="navigation navbar navbar-expand-lg navbar-light">
+
       <div class="container-fluid">
+
         <div class="row align-items-center">
+
           <div class="col-lg-3 col-md-3 col-3 d-lg-none dl-block">
+
             <div class="mobail-menu">
+
               <button type="button" class="navbar-toggler open-btn">
+
                 <span class="sr-only">Toggle navigation</span>
+
                 <span class="icon-bar first-angle"></span>
+
                 <span class="icon-bar middle-angle"></span>
+
                 <span class="icon-bar last-angle"></span>
+
               </button>
+
             </div>
+
           </div>
+
+
 
           <div class="col-lg-2 col-md-6 col-6">
+
             <div class="div_logo_home">
-              <a class="navbar-brand logo" href="/home">
+
+              <a class="navbar-brand logo" routerLink="/home">
+
                 <img src="assets/images/ayllu_logo.png" alt="">
+
               </a>
+
             </div>
+
           </div>
+
+
 
           <div class="col-lg-8 col-md-1 col-1">
+
             <div id="navbar" class="collapse navbar-collapse navigation-holder">
-              <button class="menu-close"><i class="ti-close"></i></button>
+
+              <button class="menu-close"><iconify-icon icon="solar:close-circle-bold"></iconify-icon></button>
+
               <ul class="nav navbar-nav mb-2 mb-lg-0">
+
                 <li class="menu-item-has-children">
-                  <a routerLink="/home">Inicio</a>
+
+                  <a routerLink="/home" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+
                 </li>
+
                 <li class="menu-item-has-children">
-                  <a routerLink="/nosotros">Nosotros</a>
+
+                  <a routerLink="/nosotros" routerLinkActive="nav-active">Nosotros</a>
+
                 </li>
+
                 <li class="menu-item-has-children">
-                  <a routerLink="/locales">Locales</a>
+
+                  <a routerLink="/locales" routerLinkActive="nav-active">Locales</a>
+
                 </li>
+
                 <li class="menu-item-has-children">
-                  <a routerLink="/servicios">Servicios</a>
+
+                  <a routerLink="/servicios" routerLinkActive="nav-active">Servicios</a>
+
                 </li>
+
                 <li class="menu-item-has-children">
-                  <a routerLink="/contactanos">Contáctanos</a>
+
+                  <a routerLink="/contactanos" routerLinkActive="nav-active">Contáctanos</a>
+
                 </li>
+
                 <li class="menu-item-has-children d-lg-none d-block">
-                  <a routerLink="/presupuesto-evento">PRESUPUESTADOR</a>
-                </li>                
+
+                  <a routerLink="/presupuesto-evento">Cotiza tu evento</a>
+
+                </li>
+
+                <ng-container *ngIf="!clienteLogueado">
+                  <li class="menu-item-has-children d-lg-none d-block">
+                    <a routerLink="/login">Ingresar</a>
+                  </li>
+                  <li class="menu-item-has-children d-lg-none d-block">
+                    <a routerLink="/registro">Registrarse</a>
+                  </li>
+                </ng-container>
+
+                <ng-container *ngIf="clienteLogueado">
+                  <li class="menu-item-has-children d-lg-none d-block header-mobile-user">
+                    <span>Hola, {{ clienteNombre }}</span>
+                  </li>
+                  <li class="menu-item-has-children d-lg-none d-block">
+                    <a routerLink="/mi-cuenta/cotizaciones">Mi cuenta</a>
+                  </li>
+                  <li class="menu-item-has-children d-lg-none d-block">
+                    <a href="#" (click)="cerrarSesion(); $event.preventDefault()">Cerrar sesión</a>
+                  </li>
+                </ng-container>
+
               </ul>
+
             </div>
+
           </div>
+
+
 
           <div class="col-lg-2 col-md-2 col-2">
+
             <div class="header-right">
-              <!-- <div class="header-search-form-wrapper">
-                <div class="cart-search-contact">
-                  <button class="search-toggle-btn"><i class="fi flaticon-user"></i></button>
+
+              <ng-container *ngIf="!clienteLogueado">
+                <div class="header-auth d-none d-xl-flex">
+                  <a routerLink="/login" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm header-auth__btn">
+                    <iconify-icon icon="solar:login-2-bold"></iconify-icon>
+                    Ingresar
+                  </a>
+                  <a routerLink="/registro" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm header-auth__btn">
+                    <iconify-icon icon="solar:user-plus-bold"></iconify-icon>
+                    Registrarse
+                  </a>
                 </div>
-              </div> -->
-              <div>
-                <a routerLink="/presupuesto-evento" class="theme-btn  ">PRESUPUESTADOR</a>
-                <!-- <a routerLink="/presupuesto-evento" class="theme-btn px-4">PRESUPUESTADOR</a> -->
-              </div>
+                <div class="header-auth d-none d-lg-flex d-xl-none">
+                  <a routerLink="/login" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm header-auth__btn" title="Ingresar">
+                    <iconify-icon icon="solar:login-2-bold"></iconify-icon>
+                  </a>
+                  <a routerLink="/registro" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm header-auth__btn" title="Registrarse">
+                    <iconify-icon icon="solar:user-plus-bold"></iconify-icon>
+                  </a>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="clienteLogueado">
+                <div class="header-user d-none d-lg-flex">
+                  <a routerLink="/mi-cuenta/cotizaciones" class="header-user__link" [title]="clienteNombre">
+                    <span class="header-user__avatar">{{ clienteInitials }}</span>
+                    <span class="header-user__label">Mi cuenta</span>
+                  </a>
+                  <button type="button" class="header-user__logout" (click)="cerrarSesion()" title="Cerrar sesión">
+                    <iconify-icon icon="solar:logout-2-bold"></iconify-icon>
+                  </button>
+                </div>
+              </ng-container>
+
+              <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm header-cta">
+                <span class="d-none d-md-inline">Cotiza tu evento</span>
+                <span class="d-inline d-md-none">Cotizar</span>
+              </a>
+
             </div>
+
           </div>
 
+
+
         </div>
+
       </div>
+
     </nav>
+
   </div>
+
 </header>
+

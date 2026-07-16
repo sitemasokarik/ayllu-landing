@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API } from './config/api.config';
 import { Servicio } from './servicio.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServiciosService {
-  private apiUrl = 'https://aylluperuback.premiumasp.net/api/v1/ServicioAdicional/getall';
+  private apiUrl = `${API.servicio}/getall`;
 
   constructor(private http: HttpClient) { }
 

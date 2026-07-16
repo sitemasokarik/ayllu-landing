@@ -1,0 +1,39 @@
+<section class="portal-cuenta">
+  <div class="portal-dashboard__top">
+    <div class="container">
+      <header class="portal-dashboard__hero">
+        <div class="portal-dashboard__profile">
+          <div class="portal-dashboard__avatar" aria-hidden="true">{{ userInitials }}</div>
+          <div class="portal-dashboard__intro">
+            <span class="portal-dashboard__eyebrow">Panel del cliente</span>
+            <h1>Hola, {{ firstName }}</h1>
+            <p>Gestiona tus cotizaciones, datos personales y solicitudes de soporte.</p>
+          </div>
+        </div>
+      </header>
+
+      <nav class="portal-dashboard__tabs" aria-label="Secciones de mi cuenta">
+        <a routerLink="/mi-cuenta/cotizaciones" routerLinkActive="is-active">
+          <iconify-icon icon="solar:document-text-bold"></iconify-icon>
+          Mis cotizaciones
+        </a>
+        <a routerLink="/mi-cuenta/perfil" routerLinkActive="is-active">
+          <iconify-icon icon="solar:user-circle-bold"></iconify-icon>
+          Mi perfil
+        </a>
+        <a routerLink="/mi-cuenta/soporte" routerLinkActive="is-active">
+          <iconify-icon icon="solar:chat-round-dots-bold"></iconify-icon>
+          Soporte / Ventas
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="portal-dashboard__bottom">
+    <div class="container">
+      <div class="portal-dashboard__panel">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</section>

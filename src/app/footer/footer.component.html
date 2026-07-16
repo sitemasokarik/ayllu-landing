@@ -1,74 +1,80 @@
-<footer class="wpo-site-footer mt-5">
-  <div class="wpo-upper-footer">
+<footer class="ayllu-footer">
+  <div class="ayllu-footer__glow" aria-hidden="true"></div>
+
+  <div class="ayllu-footer__main">
     <div class="container">
-      <div class="row">
-        <div class="col col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12">
-          <div class="widget about-widget">
-            <div class="logo widget-title">
-              <a class="logo" href="/index">
-                <img src="assets/images/favicon_ayllu.png" alt="">
-              </a>
-            </div>
-            <ul>
-              <li>
-                <a href="{{ empresa.facebook }}" target="_blank">
-                  <i class="ti-facebook"></i>
-                </a>
-              </li>
-              <li>
-                <a href="{{ empresa.instagram }}" target="_blank">
-                  <i class="ti-instagram"></i>
-                </a>
-              </li>
-            </ul>
+      <div class="ayllu-footer__grid">
+
+        <div class="ayllu-footer__brand">
+          <a routerLink="/home" class="ayllu-footer__logo">
+            <img src="assets/images/favicon_ayllu.png" alt="Ayllu Eventos">
+          </a>
+          <p class="ayllu-footer__tagline" *ngIf="empresa?.nombreComercial">
+            {{ empresa.nombreComercial }} — experiencias memorables con pasión, precisión y atención a cada detalle.
+          </p>
+          <p class="ayllu-footer__tagline" *ngIf="!empresa?.nombreComercial">
+            Creamos experiencias memorables con pasión, precisión y atención a cada detalle.
+          </p>
+          <div class="ayllu-footer__social" *ngIf="empresa">
+            <a [href]="empresa.facebook" target="_blank" rel="noopener" aria-label="Facebook">
+              <iconify-icon icon="mdi:facebook"></iconify-icon>
+            </a>
+            <a [href]="empresa.instagram" target="_blank" rel="noopener" aria-label="Instagram">
+              <iconify-icon icon="mdi:instagram"></iconify-icon>
+            </a>
           </div>
         </div>
 
-        <div class="col col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12">
-          <div class="widget link-widget">
-            <div class="widget-title">
-              <h3>Información</h3>
-            </div>
-            <ul>
-              <li><a routerLink="/nosotros">Nosotros</a></li>
-              <li><a routerLink="/locales">Locales</a></li>
-              <li><a routerLink="/presupuesto-evento">Presupuestador</a></li>
-              <li><a routerLink="/contactanos">Contáctanos</a></li>
-            </ul>
-          </div>
+        <div class="ayllu-footer__col">
+          <h4 class="ayllu-footer__heading">Información</h4>
+          <ul class="ayllu-footer__links">
+            <li><a routerLink="/nosotros">Nosotros</a></li>
+            <li><a routerLink="/locales">Locales</a></li>
+            <li><a routerLink="/servicios">Servicios</a></li>
+            <li><a routerLink="/presupuesto-evento">Cotiza tu evento</a></li>
+            <li><a routerLink="/contactanos">Contáctanos</a></li>
+          </ul>
         </div>
 
-        <div class="col col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12">
-          <div class="widget wpo-service-link-widget">
-            <div class="widget-title">
-              <h3>Contacto</h3>
-            </div>
-            <div class="contact-ft">
-              <ul>
-                <li><i class="fi flaticon-email"></i> {{ empresa.email }}</li>
-                <li><i class="fi flaticon-phone-call"></i> {{ empresa.telefono }}</li>
-                <li><i class="fi flaticon-maps-and-flags"></i> {{ empresa.direccion }}</li>
-              </ul>
-            </div>
-          </div>
+        <div class="ayllu-footer__col" *ngIf="empresa">
+          <h4 class="ayllu-footer__heading">Contacto</h4>
+          <ul class="ayllu-footer__contact">
+            <li *ngIf="empresa.email">
+              <span class="ayllu-footer__contact-icon"><iconify-icon icon="solar:letter-bold"></iconify-icon></span>
+              <a [href]="'mailto:' + empresa.email">{{ empresa.email }}</a>
+            </li>
+            <li *ngIf="empresaService.getTelefono(empresa)">
+              <span class="ayllu-footer__contact-icon"><iconify-icon icon="solar:phone-bold"></iconify-icon></span>
+              <a [href]="'tel:' + empresaService.getTelefono(empresa)">{{ empresaService.getTelefono(empresa) }}</a>
+            </li>
+            <li *ngIf="empresa.direccion">
+              <span class="ayllu-footer__contact-icon"><iconify-icon icon="solar:map-point-bold"></iconify-icon></span>
+              <span>{{ empresa.direccion }}</span>
+            </li>
+            <li *ngIf="empresa.horarioAtencion">
+              <span class="ayllu-footer__contact-icon"><iconify-icon icon="solar:clock-circle-bold"></iconify-icon></span>
+              <span>{{ empresa.horarioAtencion }}</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="col col-xl-3 col-lg-4 col-md-6 col-sm-12 col-12">
-          <!-- espacio libre o widget extra -->
+        <div class="ayllu-footer__cta">
+          <span class="ayllu-footer__cta-label">Presupuestador online</span>
+          <h4 class="ayllu-footer__cta-title">¿Listo para planificar tu evento?</h4>
+          <p>Cotiza en minutos y recibe una propuesta adaptada a tu visión.</p>
+          <a routerLink="/presupuesto-evento" class="ayllu-footer__btn">
+            Cotiza tu evento
+            <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+          </a>
         </div>
+
       </div>
     </div>
   </div>
 
-  <div class="wpo-lower-footer">
+  <div class="ayllu-footer__bottom">
     <div class="container">
-      <div class="row">
-        <div class="col col-xs-12">
-          <p class="copyright">
-            &copy; 2025 Ayllu Eventos. Todos los derechos reservados.
-          </p>
-        </div>
-      </div>
+      <p>&copy; {{ currentYear }} Ayllu Eventos. Todos los derechos reservados.</p>
     </div>
   </div>
 </footer>

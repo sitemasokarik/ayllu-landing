@@ -1,19 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-
-interface Empresa {
-  empresaID: number;
-  direccion: string;
-  email: string;
-  facebook: string;
-  instagram: string;
-  linkedIn: string;
-  logo: string;
-  nombreComercial: string;
-  whatsApp: string;
-}
+import { RouterLink } from '@angular/router';
+import { EmpresaService } from '../empresa.service';
+import { API } from '../config/api.config';
+import { getPageBanner } from '../shared/landing-config.util';
+import { LandingConfigService } from '../shared/landing-config.service';
 
 interface Contacto {
   nombreCompleto: string;
@@ -28,83 +21,65 @@ interface Contacto {
 @Component({
   selector: 'app-contactanos',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [CommonModule, HttpClientModule, FormsModule, RouterLink],
   templateUrl: './contactanos.component.html',
-  styleUrls: ['./contactanos.component.css']
+  styleUrls: ['./contactanos.component.css'],
 })
 export class ContactanosComponent implements OnInit {
-  empresa: Empresa | null = null;
-  loading = true;
-
-  // Form model
   contacto: Contacto = {
     nombreCompleto: '',
     correo: '',
     telefono: '',
     servicio: '',
     mensaje: '',
-    usuarioCreacion: '1', // Puedes cambiar según usuario actual
-    estado: true
+    usuarioCreacion: '1',
+    estado: true,
   };
 
-  private apiEmpresa = 'https://aylluperuback.premiumasp.net/api/v1/empresa';
-  private apiContacto = 'https://aylluperuback.premiumasp.net/api/v1/contactanos/create';
+  private apiContacto = `${API.contactanos}/create`;
 
   submitting = false;
   successMessage = '';
   errorMessage = '';
+  bannerUrl = '/assets/images/banner_contacto.jpg';
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    public empresaService: EmpresaService,
+    private landingConfigService: LandingConfigService,
+  ) {}
 
   ngOnInit(): void {
-    this.loadEmpresa();
+    this.empresaService.loadEmpresa();
+    this.landingConfigService.getConfig().subscribe((cfg) => {
+      this.bannerUrl = getPageBanner(cfg, 'contacto');
+    });
   }
-
-  loadEmpresa(id: number = 1): void {
-    const start = Date.now();
-    this.http.get<{ data: Empresa }>(`${this.apiEmpresa}/getbyid/${id}`)
-      .subscribe({
-        next: res => {
-          const elapsed = Date.now() - start;
-          const delay = Math.max(1000 - elapsed, 0); // mínimo 1 segundo
-          setTimeout(() => {
-            this.empresa = res.data;
-            this.loading = false;
-          }, delay);
-        },
-        error: err => {
-          console.error('Error cargando empresa', err);
-          this.loading = false;
-        }
-      });
-  }
-
 
   enviarContacto() {
     this.submitting = true;
     this.successMessage = '';
     this.errorMessage = '';
 
-    this.http.post(this.apiContacto, this.contacto)
-      .subscribe({
-        next: () => {
-          this.successMessage = '¡Gracias! Tu mensaje ha sido enviado.';
-          this.contacto = {
-            nombreCompleto: '',
-            correo: '',
-            telefono: '',
-            servicio: '',
-            mensaje: '',
-            usuarioCreacion: '1',
-            estado: true
-          };
-          this.submitting = false;
-        },
-        error: err => {
-          console.error('Error enviando contacto', err);
-          this.errorMessage = 'Ocurrió un error al enviar el mensaje. Inténtalo más tarde.';
-          this.submitting = false;
-        }
-      });
+    this.http.post(this.apiContacto, this.contacto).subscribe({
+      next: () => {
+        this.successMessage = '¡Mensaje enviado con éxito!';
+        this.contacto = {
+          nombreCompleto: '',
+          correo: '',
+          telefono: '',
+          servicio: '',
+          mensaje: '',
+          usuarioCreacion: '1',
+          estado: true,
+        };
+        this.submitting = false;
+      },
+      error: () => {
+        this.errorMessage = 'Ocurrió un error al enviar el mensaje. Inténtalo más tarde.';
+        this.submitting = false;
+      },
+    });
   }
 }

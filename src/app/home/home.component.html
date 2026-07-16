@@ -1,89 +1,223 @@
-<!-- hero slider -->
-<section class="wpo-hero-slider wpo-hero-style-3">
-  <div class="swiper-container">
-    <div class="swiper-wrapper">
-      <!-- Slide 1 -->
-      <div class="swiper-slide">
-        <div class="slide-inner slide-bg-image" style="background-image:url('/assets/images/banner-3.jpg')">
-          <div class="container-fluid">
-            <div class="slide-content">
-              <div class="slide-title-sub">
-                <span>
-                  <i><img src="/assets/images/slider/shape7.png" alt=""></i>
-                  Matrimonios
-                  <i><img src="/assets/images/slider/shape8.png" alt=""></i>
-                </span>
-              </div>
-              <div class="slide-title">
-                <h2>Hacemos de tu boda un recuerdo inolvidable</h2>
-              </div>
-            </div>
-          </div>
+<div class="ayllu-loader" [class.is-exiting]="loaderExiting" *ngIf="showLoader" aria-live="polite" aria-busy="true">
+  <div class="ayllu-loader__backdrop"></div>
+  <div class="ayllu-loader__content">
+    <div class="ayllu-loader__logo-wrap">
+      <div class="ayllu-loader__ring"></div>
+      <img src="assets/images/ayllu_logo.png" alt="Ayllu Eventos" class="ayllu-loader__logo">
+    </div>
+    <p class="ayllu-loader__brand">Ayllu Eventos</p>
+    <p class="ayllu-loader__tagline">Preparando tu experiencia</p>
+    <div class="ayllu-loader__bar">
+      <div class="ayllu-loader__bar-fill" [style.width.%]="loadProgress"></div>
+    </div>
+    <span class="ayllu-loader__pct">{{ loadProgress }}%</span>
+  </div>
+</div>
+
+<div class="ayllu-home" #homeRoot [class.is-ready]="pageReady">
+
+  <!-- ═══ HERO CINEMÁTICO ═══ -->
+  <section class="ayllu-hero">
+    <div class="ayllu-hero__slides">
+      <div
+        *ngFor="let slide of heroSlides; let i = index"
+        class="ayllu-hero__slide"
+        [class.is-active]="currentSlide === i"
+        [style.backgroundImage]="'url(' + slide.image + ')'">
+      </div>
+    </div>
+
+    <div class="ayllu-hero__overlay"></div>
+    <div class="ayllu-hero__grain"></div>
+
+    <div class="ayllu-hero__content">
+      <div class="ayllu-hero__inner" *ngFor="let slide of heroSlides; let i = index" [class.is-active]="currentSlide === i">
+        <span class="ayllu-hero__tag">
+          <span class="ayllu-hero__tag-line"></span>
+          {{ slide.tag }}
+          <span class="ayllu-hero__tag-line"></span>
+        </span>
+        <h1 class="ayllu-hero__title">{{ slide.title }}</h1>
+        <p class="ayllu-hero__subtitle">{{ slide.subtitle }}</p>
+        <div class="ayllu-hero__actions">
+          <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary">
+            Cotiza tu evento
+            <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+          </a>
+          <a routerLink="/servicios" class="ayllu-btn ayllu-btn--ghost">Ver servicios</a>
         </div>
       </div>
     </div>
 
-    <!-- swiper controls -->
-    <!-- <div class="swiper-pagination"></div>
-    <div class="swiper-button-next"></div>
-    <div class="swiper-button-prev"></div> -->
+    <div class="ayllu-hero__indicators">
+      <button
+        *ngFor="let slide of heroSlides; let i = index"
+        type="button"
+        class="ayllu-hero__dot"
+        [class.is-active]="currentSlide === i"
+        (click)="goToSlide(i)"
+        [attr.aria-label]="'Slide ' + (i + 1)">
+      </button>
+    </div>
+
+    <div class="ayllu-hero__scroll" aria-hidden="true">
+      <span>Descubre más</span>
+      <span class="ayllu-hero__scroll-line"></span>
+      <iconify-icon icon="solar:alt-arrow-down-linear"></iconify-icon>
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="ayllu-marquee" aria-hidden="true">
+    <div class="ayllu-marquee__track">
+      <span *ngFor="let item of marqueeItems">
+        {{ item }} <iconify-icon icon="solar:heart-angle-bold"></iconify-icon>
+      </span>
+    </div>
   </div>
-</section>
 
-<!-- servicios -->
-    <section class="wpo-Service-section section-padding" id="Service">
-      <div class="container">
-        <div class="wpo-section-title">
-          <div class="section-title-img">
-            <img src="/assets/images/section-title.png" alt="">
-          </div>
-          <h2>Eventos</h2>
-        </div>
-
-        <div *ngIf="loading" class="text-center py-5">
-          <p>Cargando servicios...</p>
-        </div>
-
-        <div class="wpo-Service-wrap" *ngIf="!loading">
-          <div class="row">
-            <div class="col-lg-3 col-md-6 col-12" *ngFor="let servicio of servicios">
-              <div class="wpo-Service-item">
-                <div class="wpo-Service-img">
-                  <img [src]="servicio.imagen" [alt]="servicio.nombre">
-                </div>
-                <div class="wpo-Service-text">
-                  <a routerLink="/servicios">{{servicio.nombre}}</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-<!-- about -->
-<section class="wpo-about-section">
-  <div class="container">
-    <div class="wpo-about-section-wrapper">
-      <div class="row align-items-center">
-        <div class="col-lg-6 col-md-12 col-12 hover_img">
-          <div class="wpo-about-img">
-            <img [src]="about?.imagenesUrls?.[0] || '/assets/images/equipo_ayllu.jpeg'"  class="img-fluid w-100" alt="">
-          </div>
-        </div>
-        <div class="col-lg-6 col-md-12 col-12">
-          <div class="wpo-about-content">
-            <div class="about-title">
-              <h2 class="text-center">Su evento exitoso es nuestro trabajo.</h2>
-            </div>
-            <div class="wpo-about-content-inner">
-              <span>Nosotros</span>
-              <p [innerText]="about?.descripcion"></p>
-              <a href="nosotros" class="btn-ver-mas">Ver más</a>
-            </div>
-          </div>
+  <!-- ═══ STATS ═══ -->
+  <section class="ayllu-stats reveal">
+    <div class="container">
+      <div class="ayllu-stats__grid">
+        <div class="ayllu-stats__item" *ngFor="let stat of stats">
+          <strong>{{ stat.displayValue || stat.value }}</strong>
+          <span>{{ stat.label }}</span>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- ═══ EVENTOS ═══ -->
+  <section class="ayllu-events section-padding" id="Service">
+    <div class="container">
+      <div class="ayllu-section-head reveal">
+        <span class="ayllu-section-head__eyebrow">Lo que hacemos</span>
+        <h2>Nuestros eventos</h2>
+        <p>Cada celebración es única. Descubre las experiencias que diseñamos con pasión y precisión.</p>
+      </div>
+
+      <div *ngIf="loadingServicios" class="ayllu-loading">
+        <div class="ayllu-loading__spinner"></div>
+        <p>Cargando servicios...</p>
+      </div>
+
+      <div class="ayllu-events__grid" *ngIf="!loadingServicios">
+        <article
+          class="ayllu-event-card reveal"
+          *ngFor="let servicio of servicios; let i = index"
+          [style.transitionDelay]="(i * 0.08) + 's'">
+          <div class="ayllu-event-card__img">
+            <app-media-carousel [images]="servicio.imagenes" [alt]="servicio.nombre"></app-media-carousel>
+            <div class="ayllu-event-card__overlay">
+              <a routerLink="/servicios" class="ayllu-event-card__link">
+                Explorar <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+              </a>
+            </div>
+          </div>
+          <div class="ayllu-event-card__body">
+            <span class="ayllu-event-card__index">{{ (i + 1) | number:'2.0-0' }}</span>
+            <h3>{{ servicio.nombre }}</h3>
+          </div>
+        </article>
+      </div>
+
+      <div class="ayllu-events__cta reveal" *ngIf="!loadingServicios && servicios.length">
+        <a routerLink="/servicios" class="ayllu-btn ayllu-btn--outline">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NOSOTROS ═══ -->
+  <section class="ayllu-about">
+    <div class="container">
+      <div class="ayllu-about__grid reveal">
+        <div class="ayllu-about__visual">
+          <div class="ayllu-photo-collage" [class.ayllu-photo-collage--single]="collageImages.length === 1">
+            <div class="ayllu-photo-collage__item" *ngFor="let img of collageImages; let i = index">
+              <img [src]="img" [alt]="'Equipo Ayllu Eventos ' + (i + 1)" loading="lazy">
+            </div>
+          </div>
+          <div class="ayllu-about__badge">
+            <strong>Ayllu</strong>
+            <span>Eventos con alma</span>
+          </div>
+        </div>
+
+        <div class="ayllu-about__content">
+          <span class="ayllu-section-head__eyebrow">Nosotros</span>
+          <h2>{{ about?.titulo || 'Su evento exitoso es nuestro trabajo' }}</h2>
+          <p class="ayllu-about__text" *ngIf="!loadingAbout">{{ about?.resumen || about?.descripcion }}</p>
+          <p class="ayllu-about__text ayllu-about__text--placeholder" *ngIf="loadingAbout">Cargando...</p>
+
+          <div class="ayllu-about__values" *ngIf="about?.valores?.length">
+            <div class="ayllu-about__value" *ngFor="let valor of about!.valores!.slice(0, 3)">
+              <iconify-icon icon="solar:verified-check-bold"></iconify-icon>
+              <span>{{ valor.nombre }}</span>
+            </div>
+          </div>
+
+          <a routerLink="/nosotros" class="ayllu-btn ayllu-btn--primary">Conócenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PILARES ═══ -->
+  <section class="ayllu-pillars section-padding">
+    <div class="container">
+      <div class="ayllu-section-head reveal">
+        <span class="ayllu-section-head__eyebrow">Por qué elegirnos</span>
+        <h2>La diferencia Ayllu</h2>
+        <p>Más que organizadores, somos creadores de experiencias memorables.</p>
+      </div>
+
+      <div class="ayllu-pillars__grid">
+        <article class="ayllu-pillar reveal" *ngFor="let pillar of pillars; let i = index" [style.transitionDelay]="(i * 0.1) + 's'">
+          <div class="ayllu-pillar__icon">
+            <iconify-icon [icon]="pillar.icon"></iconify-icon>
+          </div>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROCESO ═══ -->
+  <section class="ayllu-process">
+    <div class="container">
+      <div class="ayllu-section-head reveal ayllu-section-head--light">
+        <span class="ayllu-section-head__eyebrow">Cómo trabajamos</span>
+        <h2>De la idea a la celebración</h2>
+        <p>Un proceso claro, transparente y pensado para tu tranquilidad.</p>
+      </div>
+
+      <div class="ayllu-process__steps">
+        <article class="ayllu-process__step reveal" *ngFor="let step of processSteps; let i = index" [style.transitionDelay]="(i * 0.12) + 's'">
+          <span class="ayllu-process__number">{{ step.step }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAL ═══ -->
+  <section class="ayllu-cta reveal">
+    <div class="ayllu-cta__bg" [style.background-image]="'url(' + ctaBannerUrl + ')'"></div>
+    <div class="ayllu-cta__overlay"></div>
+    <div class="container">
+      <div class="ayllu-cta__content">
+        <span class="ayllu-section-head__eyebrow ayllu-section-head__eyebrow--light">Presupuestador online</span>
+        <h2>¿Listo para planificar tu evento?</h2>
+        <p>Cotiza en minutos y recibe una propuesta adaptada a tu visión y presupuesto.</p>
+        <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary ayllu-btn--lg">
+          Iniciar presupuesto
+          <iconify-icon icon="solar:arrow-right-bold"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>

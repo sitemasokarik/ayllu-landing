@@ -1,23 +1,24 @@
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
+import { API } from "../config/api.config";
 
 @Injectable({ providedIn: "root" })
 export class UserService {
-	private apiUrl = "https://aylluperuback.premiumasp.net/api/v1/usuario"; // URL completa de tu API
-	private apiUrlCategorias = "https://aylluperuback.premiumasp.net/api/v1/categoria"; // URL completa de tu API
-	private apiUrlProductos = "https://aylluperuback.premiumasp.net/api/v1/Producto"; // URL completa de tu API
-	private apiUrlClientes = "https://aylluperuback.premiumasp.net/api/v1/Cliente"; // URL completa de tu API
-	private apiUrlLocales = "https://aylluperuback.premiumasp.net/api/v1/local"; // URL de tu API de Local
-	private apiUrlEmpresa = "https://aylluperuback.premiumasp.net/api/v1/empresa"; // <-- URL de Empresa
-	private apiUrlBlog = "https://aylluperuback.premiumasp.net/api/v1/blog";
-	private apiUrlFormulario = "https://aylluperuback.premiumasp.net/api/v1/contactanos";
-	private apiUrlServicio = "https://aylluperuback.premiumasp.net/api/v1/ServicioAdicional";
-	private apiUrlCotizacion = "https://aylluperuback.premiumasp.net/api/v1/cotizacion";
-	private apiUrlEvento = "https://aylluperuback.premiumasp.net/api/v1/evento";
-	private apiUrlRol = "https://aylluperuback.premiumasp.net/api/v1/rol";
-	private apiUrlPage = "https://aylluperuback.premiumasp.net/api/v1/pagina";
-	private apiUrlPermiso = "https://aylluperuback.premiumasp.net/api/v1/permiso";
+	private apiUrl = API.usuario;
+	private apiUrlCategorias = API.categoria;
+	private apiUrlProductos = API.producto;
+	private apiUrlClientes = API.cliente;
+	private apiUrlLocales = API.local;
+	private apiUrlEmpresa = API.empresa;
+	private apiUrlBlog = API.blog;
+	private apiUrlFormulario = API.contactanos;
+	private apiUrlServicio = API.servicio;
+	private apiUrlCotizacion = API.cotizacion;
+	private apiUrlEvento = API.evento;
+	private apiUrlRol = API.rol;
+	private apiUrlPage = API.pagina;
+	private apiUrlPermiso = API.permiso;
 	
 
 	constructor(private http: HttpClient) {}
@@ -94,8 +95,8 @@ export class UserService {
 	getAllClients(): Observable<any> {
 		return this.http.get(`${this.apiUrlClientes}/getall`);
 	}
-	getByDocument(numeroDocumento: number): Observable<any> {
-		return this.http.get(`${this.apiUrlClientes}/getbydocumento/${numeroDocumento}`);
+	getByDocument(numeroDocumento: string | number): Observable<any> {
+		return this.http.get(`${this.apiUrlClientes}/getbydocumento/${encodeURIComponent(String(numeroDocumento))}`);
 	}	
 	createCliente(clienteData: any): Observable<any> {
 		return this.http.post(`${this.apiUrlClientes}/create`, clienteData);
@@ -103,6 +104,9 @@ export class UserService {
 	//LOCAL METHODS
 	getAllLocales(): Observable<any> {
 		return this.http.get(`${this.apiUrlLocales}/getall`);
+	}
+	getFechasReservadas(localId: number): Observable<any> {
+		return this.http.get(`${this.apiUrlLocales}/${localId}/fechas-reservadas`);
 	}
 	getLocalById(id: number): Observable<any> {
 		return this.http.get(`${this.apiUrlLocales}/getbyid/${id}`);

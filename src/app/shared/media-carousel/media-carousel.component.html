@@ -1,0 +1,31 @@
+<div class="media-carousel" [class.media-carousel--single]="!hasMultiple" [class.media-carousel--compact]="compact">
+  <img
+    *ngIf="currentImage; else empty"
+    [src]="currentImage"
+    [alt]="alt"
+    loading="lazy"
+    class="media-carousel__img" />
+
+  <ng-template #empty>
+    <div class="media-carousel__empty"></div>
+  </ng-template>
+
+  <ng-container *ngIf="hasMultiple && showControls">
+    <button type="button" class="media-carousel__nav media-carousel__nav--prev" (click)="prev($event)" aria-label="Anterior">
+      <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+    </button>
+    <button type="button" class="media-carousel__nav media-carousel__nav--next" (click)="next(false, $event)" aria-label="Siguiente">
+      <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+    </button>
+    <div class="media-carousel__dots">
+      <button
+        type="button"
+        *ngFor="let img of images; let i = index"
+        class="media-carousel__dot"
+        [class.is-active]="i === currentIndex"
+        (click)="goTo(i, $event)"
+        [attr.aria-label]="'Imagen ' + (i + 1)">
+      </button>
+    </div>
+  </ng-container>
+</div>

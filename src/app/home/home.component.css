@@ -1,0 +1,1036 @@
+/* ─── Ayllu Home — Design System ─── */
+.ayllu-home {
+  --rose: #a3888c;
+  --rose-dark: #8b6b6b;
+  --orange: #f47820;
+  --dark: #1a1719;
+  --cream: #faf7f5;
+  --gold: #c9a87c;
+  --white: #ffffff;
+  --text-muted: #6b6568;
+  width: 100%;
+  max-width: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.ayllu-home.is-ready {
+  opacity: 1;
+}
+
+.ayllu-home *,
+.ayllu-home *::before,
+.ayllu-home *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Scroll reveal ─── */
+.ayllu-home .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayllu-home .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Section head ─── */
+.ayllu-section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.ayllu-section-head__eyebrow {
+  display: inline-block;
+  font-family: "Jost", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+
+.ayllu-section-head__eyebrow--light {
+  color: var(--gold);
+}
+
+.ayllu-section-head h2 {
+  font-family: "Gilda Display", serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.ayllu-section-head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.ayllu-section-head--light h2,
+.ayllu-section-head--light p {
+  color: var(--white);
+}
+
+.ayllu-section-head--light p {
+  opacity: 0.82;
+}
+
+/* ─── Buttons ─── */
+.ayllu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Jost", sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.ayllu-btn i {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.ayllu-btn:hover i {
+  transform: translateX(4px);
+}
+
+.ayllu-btn--primary {
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 8px 28px rgba(244, 120, 32, 0.35);
+}
+
+.ayllu-btn--primary:hover {
+  background: var(--rose);
+  color: var(--white);
+  box-shadow: 0 12px 36px rgba(163, 136, 140, 0.4);
+  transform: translateY(-2px);
+}
+
+.ayllu-btn--ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ayllu-btn--ghost:hover {
+  background: var(--white);
+  color: var(--dark);
+  border-color: var(--white);
+}
+
+.ayllu-btn--outline {
+  background: transparent;
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+.ayllu-btn--outline:hover {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.ayllu-btn--lg {
+  padding: 18px 40px;
+  font-size: 1rem;
+}
+
+/* ═══ HERO ═══ */
+.ayllu-hero {
+  position: relative;
+  height: 85vh;
+  min-height: 520px;
+  max-height: 780px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ayllu-hero__slides,
+.ayllu-hero__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.ayllu-hero__slide {
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  will-change: opacity;
+}
+
+.ayllu-hero__slide.is-active {
+  opacity: 1;
+}
+
+.ayllu-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 23, 25, 0.5) 0%,
+    rgba(26, 23, 25, 0.72) 40%,
+    rgba(26, 23, 25, 0.82) 100%
+  );
+  z-index: 1;
+}
+
+.ayllu-hero__grain {
+  display: none;
+}
+
+.ayllu-hero__content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  min-height: 340px;
+  padding: 0 24px;
+}
+
+.ayllu-hero__inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayllu-hero__inner.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ayllu-hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Jost", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.ayllu-hero__tag-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ayllu-hero__title {
+  font-family: "Gilda Display", serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  color: var(--white);
+  line-height: 1.12;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 32px rgba(0, 0, 0, 0.55);
+}
+
+.ayllu-hero__subtitle {
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.65;
+  max-width: 580px;
+  margin: 0 auto 36px;
+  text-shadow: 0 1px 20px rgba(0, 0, 0, 0.45);
+}
+
+.ayllu-hero__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ayllu-hero__actions .ayllu-btn {
+  padding: 10px 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  gap: 8px;
+  border-width: 1.5px;
+  line-height: 1.2;
+}
+
+.ayllu-hero__actions .ayllu-btn iconify-icon {
+  font-size: 1.05rem;
+}
+
+.ayllu-hero__indicators {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 4;
+}
+
+.ayllu-hero__dot {
+  width: 36px;
+  height: 3px;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.4s ease;
+  border-radius: 2px;
+}
+
+.ayllu-hero__dot.is-active {
+  width: 56px;
+  background: var(--orange);
+}
+
+.ayllu-hero__scroll {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  padding: 0;
+  background: none;
+  border: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.ayllu-hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.ayllu-hero__scroll iconify-icon {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  animation: aylluScrollPulse 2s ease infinite;
+}
+
+@keyframes aylluScrollPulse {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(4px); }
+}
+
+/* ═══ MARQUEE ═══ */
+.ayllu-marquee {
+  background: var(--dark);
+  padding: 18px 0;
+  overflow: hidden;
+  max-width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ayllu-marquee__track {
+  display: flex;
+  gap: 48px;
+  animation: aylluMarquee 30s linear infinite;
+  white-space: nowrap;
+}
+
+.ayllu-marquee__track span {
+  font-family: "Gilda Display", serif;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  gap: 48px;
+  flex-shrink: 0;
+}
+
+.ayllu-marquee__track span i {
+  color: var(--orange);
+  font-size: 0.9rem;
+}
+
+@keyframes aylluMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══ STATS ═══ */
+.ayllu-stats {
+  background: var(--cream);
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(163, 136, 140, 0.12);
+}
+
+.ayllu-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.ayllu-stats__item strong {
+  display: block;
+  font-family: "Gilda Display", serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--rose);
+  line-height: 1;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.ayllu-stats__item span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ═══ EVENTS ═══ */
+.ayllu-events {
+  background: var(--white);
+  padding: 100px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.ayllu-events__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.ayllu-event-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 4px 24px rgba(26, 23, 25, 0.06);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease;
+}
+
+.ayllu-event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(163, 136, 140, 0.18);
+}
+
+.ayllu-event-card__img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+
+.ayllu-event-card__img app-media-carousel {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ayllu-event-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayllu-event-card:hover .ayllu-event-card__img img {
+  transform: scale(1.08);
+}
+
+.ayllu-event-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 23, 25, 0.75) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.ayllu-event-card:hover .ayllu-event-card__overlay {
+  opacity: 1;
+}
+
+.ayllu-event-card__link {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ayllu-event-card__body {
+  padding: 22px 24px 26px;
+  position: relative;
+}
+
+.ayllu-event-card__index {
+  position: absolute;
+  top: -14px;
+  right: 20px;
+  font-family: "Gilda Display", serif;
+  font-size: 1.1rem;
+  color: rgba(163, 136, 140, 0.15);
+  line-height: 1;
+}
+
+.ayllu-event-card__body h3 {
+  font-family: "Gilda Display", serif;
+  font-size: 0.95rem;
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.ayllu-events__cta {
+  text-align: center;
+  margin-top: 48px;
+}
+
+/* ═══ ABOUT ═══ */
+.ayllu-about {
+  background: var(--cream);
+  padding: 100px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+.ayllu-about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.ayllu-about__visual {
+  position: relative;
+}
+
+.ayllu-about__visual .ayllu-photo-collage {
+  box-shadow: 0 24px 64px rgba(26, 23, 25, 0.12);
+}
+
+.ayllu-about__img-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(26, 23, 25, 0.12);
+}
+
+.ayllu-about__img-frame img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.ayllu-about__visual:hover .ayllu-about__img-frame img {
+  transform: scale(1.04);
+}
+
+.ayllu-about__badge {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  background: var(--rose);
+  color: var(--white);
+  padding: 24px 28px;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(163, 136, 140, 0.35);
+  text-align: center;
+}
+
+.ayllu-about__badge strong {
+  display: block;
+  font-family: "Gilda Display", serif;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.ayllu-about__badge span {
+  font-size: 0.82rem;
+  opacity: 0.9;
+  letter-spacing: 0.06em;
+}
+
+.ayllu-about__content h2 {
+  font-family: "Gilda Display", serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.ayllu-about__text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.ayllu-about__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.ayllu-about__value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--rose-dark);
+  box-shadow: 0 2px 12px rgba(26, 23, 25, 0.06);
+}
+
+.ayllu-about__value i {
+  color: var(--orange);
+}
+
+/* ═══ PILLARS ═══ */
+.ayllu-pillars {
+  background: var(--white);
+  padding: 100px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
+
+.ayllu-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ayllu-pillar {
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: var(--cream);
+  border: 1px solid rgba(163, 136, 140, 0.1);
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayllu-pillar:hover {
+  background: var(--white);
+  border-color: var(--rose);
+  box-shadow: 0 16px 48px rgba(163, 136, 140, 0.12);
+  transform: translateY(-4px);
+}
+
+.ayllu-pillar__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.ayllu-pillar__icon i {
+  color: var(--white);
+  font-size: 1.4rem;
+}
+
+.ayllu-pillar h3 {
+  font-family: "Gilda Display", serif;
+  font-size: 0.95rem;
+  color: var(--dark);
+  margin-bottom: 10px;
+}
+
+.ayllu-pillar p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ═══ PROCESS ═══ */
+.ayllu-process {
+  background: linear-gradient(160deg, var(--dark) 0%, #2d2428 50%, var(--rose-dark) 100%);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ayllu-process::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 120, 32, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ayllu-process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.ayllu-process__steps::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+}
+
+.ayllu-process__step {
+  text-align: center;
+  padding: 0 12px;
+}
+
+.ayllu-process__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "Gilda Display", serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+}
+
+.ayllu-process__step:hover .ayllu-process__number {
+  border-color: var(--orange);
+  background: rgba(244, 120, 32, 0.15);
+  transform: scale(1.08);
+}
+
+.ayllu-process__step h3 {
+  font-family: "Gilda Display", serif;
+  font-size: 0.88rem;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.ayllu-process__step p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ═══ CTA ═══ */
+.ayllu-cta {
+  position: relative;
+  padding: 120px 0;
+  overflow: hidden;
+}
+
+.ayllu-cta__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ayllu-cta__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26, 23, 25, 0.88) 0%, rgba(163, 136, 140, 0.75) 100%);
+}
+
+.ayllu-cta__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.ayllu-cta__content h2 {
+  font-family: "Gilda Display", serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+
+.ayllu-cta__content p {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* ═══ LOADING ═══ */
+.ayllu-loading {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-muted);
+}
+
+.ayllu-loading__spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(163, 136, 140, 0.2);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  animation: aylluSpin 0.8s linear infinite;
+}
+
+@keyframes aylluSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 991px) {
+  .ayllu-stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ayllu-about__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ayllu-about__badge {
+    right: 16px;
+    bottom: -16px;
+  }
+
+  .ayllu-pillars__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ayllu-process__steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .ayllu-process__steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .ayllu-hero {
+    min-height: 560px;
+  }
+
+  .ayllu-hero__indicators {
+    bottom: 80px;
+  }
+
+  .ayllu-hero__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ayllu-hero__actions .ayllu-btn {
+    width: auto;
+    max-width: none;
+    min-width: 200px;
+    justify-content: center;
+    padding: 11px 20px;
+    font-size: 1rem;
+  }
+
+  .ayllu-events,
+  .ayllu-about,
+  .ayllu-pillars,
+  .ayllu-process {
+    padding: 72px 0;
+  }
+
+  .ayllu-pillars__grid,
+  .ayllu-process__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .ayllu-cta {
+    padding: 80px 0;
+  }
+}
+
+/* ═══ LOADER PANTALLA COMPLETA ═══ */
+.ayllu-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.ayllu-loader.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ayllu-loader__backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #1a1719 0%, #2a2226 45%, #3d2f35 100%);
+}
+
+.ayllu-loader__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.ayllu-loader__logo-wrap {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ayllu-loader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(163, 136, 140, 0.2);
+  border-top-color: var(--orange, #f47820);
+  animation: aylluLoaderSpin 1.1s linear infinite;
+}
+
+.ayllu-loader__logo {
+  width: 64px;
+  height: auto;
+  animation: aylluLoaderPulse 2s ease-in-out infinite;
+  filter: brightness(1.1);
+}
+
+.ayllu-loader__brand {
+  font-family: "Gilda Display", serif;
+  font-size: 1.75rem;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+}
+
+.ayllu-loader__tagline {
+  font-family: "Jost", sans-serif;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 32px;
+}
+
+.ayllu-loader__bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+}
+
+.ayllu-loader__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #a3888c, #f47820);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ayllu-loader__pct {
+  font-family: "Jost", sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.12em;
+}
+
+@keyframes aylluLoaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aylluLoaderPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayllu-home .reveal,
+  .ayllu-hero__slide,
+  .ayllu-marquee__track,
+  .ayllu-hero__scroll-line,
+  .ayllu-loader__ring,
+  .ayllu-loader__logo {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ayllu-home .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ayllu-stats__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+/* Override footer margin on home */
+:host-context(app-home) + app-footer .wpo-site-footer,
+app-footer .wpo-site-footer.mt-5 {
+  margin-top: 0 !important;
+}

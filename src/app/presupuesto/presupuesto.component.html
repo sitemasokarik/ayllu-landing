@@ -1,497 +1,482 @@
-<section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_presupuestador.jpg);">
-    <div class="container text-center">
-        <h2 class="text-white">Presupuestador de Eventos</h2>
+<div class="ayllu-page budget-page">
+
+  <section class="ayllu-page-hero budget-hero" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Cotiza en minutos</span>
+      <h1 class="ayllu-page-hero__title">Presupuestador de Eventos</h1>
+      <p class="ayllu-page-hero__subtitle">Completa los pasos y descarga tu proforma personalizada.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a><span>/</span><span>Presupuestador</span>
+      </div>
     </div>
-</section>
+  </section>
 
-<div class="section-title-img text-center pt-lg-5 p-3">
-    <img src="assets/images/section-title.png" alt="">
-    <p>Selecciona los servicios y adicionales que necesites y obtén un presupuesto a tu medida de forma rápida y sencilla.</p>
-</div>
-<div *ngIf="loading" class="d-flex flex-column align-items-center justify-content-center py-80">
-  <div class="spinner-grow text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
-  <p class="text-primary-light">Cargando Datos Necesarios...</p>
-</div>
-<div *ngIf="!loading" class="dashboard-main-body container p-4">
-    <div class=" ">
-        <div class="bg-base py-lg-16 px-lg-24 p-3">
-            <div class="card h-100 p-0 radius-12">
-                <div class="border-bottom bg-base py-lg-16 px-lg-24 p-0">
-            <form class="row gy-2" (ngSubmit)="onSubmit()">
-                <h6 class="mb-4 text-xl">Datos Cliente</h6>
-                <div class="col-md-3">
-                    <label class="form-label">Nombre Cliente</label>
-                    <div class="icon-field has-validation">
-                        <span class="icon">
-                            <iconify-icon icon="f7:person"></iconify-icon>
-                        </span>
-                        <input 
-                        type="text" 
-                        [(ngModel)]="presupuesto.cliente.nombre" 
-                        name="cli_nombre"
-                        (input)="save()" 
-                        class="form-control" 
-                        placeholder="Nombres" 
-                        required>                        
-                        <div class="invalid-feedback">
-                            Please provide first name
+  <div class="budget-shell">
+    <div *ngIf="loading" class="ayllu-page-loading">
+      <div class="ayllu-page-loading__spinner"></div>
+      <p>Preparando tu presupuestador...</p>
+    </div>
+
+    <div *ngIf="!loading" class="container budget-container">
+      <form (ngSubmit)="onSubmit()" class="budget-form">
+
+        <!-- Layout: main + sidebar -->
+        <div class="budget-layout">
+
+          <!-- ═══ COLUMNA PRINCIPAL ═══ -->
+          <div class="budget-main">
+
+            <!-- PASO 1 · Cliente -->
+            <section class="budget-block">
+              <header class="budget-block__head">
+                <span class="budget-block__step">01</span>
+                <div>
+                  <h2>Tus datos</h2>
+                  <p>Información de contacto para enviarte la proforma.</p>
+                </div>
+                <span class="budget-block__status" [class.is-done]="clienteCompleto">
+                  {{ clienteCompleto ? '✓ Completo' : 'Pendiente' }}
+                </span>
+              </header>
+              <div class="budget-fields budget-fields--4">
+ 
+                <div class="budget-field">
+                  <label>Nombre *</label>
+                  <input type="text" [(ngModel)]="presupuesto.cliente.nombre" name="cli_nombre"
+                    (input)="save()" class="budget-input" placeholder="Ej. María" required
+                    [readonly]="portalLoggedIn">
+                </div>
+                <div class="budget-field">
+                  <label>Apellido *</label>
+                  <input type="text" [(ngModel)]="presupuesto.cliente.apellido" name="cli_apellido"
+                    (input)="save()" class="budget-input" placeholder="Ej. García" required
+                    [readonly]="portalLoggedIn">
+                </div>
+                <div class="budget-field">
+                  <label>Celular principal *</label>
+                  <input type="tel" [(ngModel)]="presupuesto.cliente.telefono1" name="cli_tel1"
+                    (input)="save()" class="budget-input" placeholder="+51 987 654 321" required
+                    [readonly]="portalLoggedIn">
+                </div>
+                <div class="budget-field">
+                  <label>Celular alterno</label>
+                  <input type="tel" [(ngModel)]="presupuesto.cliente.telefono2" name="cli_tel2"
+                    (input)="save()" class="budget-input" placeholder="Opcional">
+                </div>
+                <div class="budget-field">
+                  <label>Correo electrónico *</label>
+                  <input type="email" [(ngModel)]="presupuesto.cliente.correo" name="cli_correo"
+                    (input)="save()" class="budget-input" placeholder="correo@ejemplo.com" required
+                    [readonly]="portalLoggedIn">
+                </div>
+                <div class="budget-field">
+                  <label>Tipo de documento</label>
+                  <select class="budget-input" [(ngModel)]="presupuesto.cliente.tipoDocumento"
+                    name="cli_tipo_doc" (change)="save()" [disabled]="portalLoggedIn">
+                    <option value="">Seleccionar</option>
+                    <option value="DNI">DNI</option>
+                    <option value="Pasaporte">Pasaporte</option>
+                  </select>
+                </div>
+                <div class="budget-field">
+                  <label>N° de documento</label>
+                  <input type="text" [(ngModel)]="presupuesto.cliente.documento" name="cli_doc"
+                    (input)="save()" class="budget-input" placeholder="Opcional"
+                    [readonly]="portalLoggedIn">
+                </div>
+              </div>
+            </section>
+
+            <!-- PASO 2 · Evento -->
+            <section class="budget-block">
+              <header class="budget-block__head">
+                <span class="budget-block__step">02</span>
+                <div>
+                  <h2>Tu evento</h2>
+                  <p>Cuéntanos qué celebras y cuándo lo planeas.</p>
+                </div>
+                <span class="budget-block__status" [class.is-done]="eventoCompleto">
+                  {{ eventoCompleto ? '✓ Completo' : 'Pendiente' }}
+                </span>
+              </header>
+              <div class="budget-fields budget-fields--4">
+                <div class="budget-field">
+                  <label>Tipo de evento *</label>
+                  <select class="budget-input" [(ngModel)]="presupuesto.eventoID" name="eventoID"
+                    (change)="onEventoChange()" required>
+                    <option [ngValue]="null" disabled>Seleccionar evento</option>
+                    <option *ngFor="let cat of eventos" [ngValue]="cat.eventoID">{{ cat.nombre }}</option>
+                  </select>
+                </div>
+                <div class="budget-field">
+                  <label>N° de invitados *</label>
+                  <input type="number" min="0" [(ngModel)]="presupuesto.evento.invitados" name="evento_invitados"
+                    (input)="onInvitadosInput(); save(); filtrarLocalesPorInvitados()" (change)="onInvitadosInput()"
+                    class="budget-input" placeholder="Ej. 150">
+                  <p class="budget-hint text-danger" *ngIf="invitadosError">{{ invitadosError }}</p>
+                  <p class="budget-hint" *ngIf="presupuesto.eventoID && !invitadosError">
+                    Mínimo {{ getEventoTarifasConfig().minInvitados }} invitados para {{ presupuesto.evento.tipo || 'este evento' }}.
+                  </p>
+                </div>
+                <div class="budget-field">
+                  <label>Fecha tentativa 1 *</label>
+                  <input type="date" [(ngModel)]="presupuesto.evento.fecha1" name="evento_fecha1"
+                    [min]="minFechaHoy" (change)="onFechaChange('fecha1')" class="budget-input">
+                </div>
+                <div class="budget-field">
+                  <label>Fecha tentativa 2</label>
+                  <input type="date" [(ngModel)]="presupuesto.evento.fecha2" name="evento_fecha2"
+                    [min]="minFechaHoy" (change)="onFechaChange('fecha2')" class="budget-input">
+                </div>
+              </div>
+              <p class="budget-hint" *ngIf="presupuesto.evento.invitados > 0">
+                <iconify-icon icon="solar:info-circle-bold"></iconify-icon>
+                Mostrando locales con capacidad para {{ presupuesto.evento.invitados }} o más invitados.
+              </p>
+            </section>
+
+            <!-- PASO 3 · Configuración -->
+            <section class="budget-block budget-block--config">
+              <header class="budget-block__head">
+                <span class="budget-block__step">03</span>
+                <div>
+                  <h2>Configura tu evento</h2>
+                  <p>Elige local, menú, servicios y revisa el personal incluido.</p>
+                </div>
+              </header>
+
+              <div class="budget-tabs-layout">
+                <!-- Nav tabs -->
+                <nav class="budget-tabs" aria-label="Secciones del evento">
+                  <button type="button" class="budget-tab"
+                    [class.is-active]="activeTab === 'local'"
+                    (click)="setActiveTab('local')">
+                    <iconify-icon icon="solar:home-smile-bold"></iconify-icon>
+                    <span>Local</span>
+                    <i class="budget-tab__check" *ngIf="resumen.local">✓</i>
+                  </button>
+                  <button type="button" class="budget-tab"
+                    *ngFor="let cat of categories"
+                    [class.is-active]="activeTab === categoryTabId(cat)"
+                    (click)="setActiveTab(categoryTabId(cat), cat)">
+                    <iconify-icon icon="solar:chef-hat-bold"></iconify-icon>
+                    <span>{{ cat.nombre }}</span>
+                  </button>
+                  <button type="button" class="budget-tab"
+                    [class.is-active]="activeTab === 'adicionales'"
+                    (click)="setActiveTab('adicionales')">
+                    <iconify-icon icon="solar:star-bold"></iconify-icon>
+                    <span>Adicionales</span>
+                    <span class="budget-tab__badge" *ngIf="resumen.adicionales?.length">{{ resumen.adicionales.length }}</span>
+                  </button>
+                  <button type="button" class="budget-tab"
+                    [class.is-active]="activeTab === 'personal'"
+                    (click)="setActiveTab('personal')">
+                    <iconify-icon icon="solar:users-group-rounded-bold"></iconify-icon>
+                    <span>Personal</span>
+                  </button>
+                </nav>
+
+                <!-- Tab content -->
+                <div class="budget-tab-content">
+
+                  <!-- LOCAL -->
+                  <div *ngIf="activeTab === 'local'" class="budget-panel">
+                    <h3 class="budget-panel__title">Selecciona un local</h3>
+                    <p class="budget-panel__desc">Haz clic en una tarjeta para elegir el espacio de tu evento.</p>
+
+                    <div class="budget-locales-grid" *ngIf="localesFiltrados.length; else noLocales">
+                      <article class="budget-locale-card"
+                        *ngFor="let local of localesFiltrados"
+                        [class.is-selected]="presupuesto.local?.localID === local.localID"
+                        (click)="selectLocal(local)">
+                        <div class="budget-locale-card__img"
+                          (click)="openImageModal(getLocalPhotos(local)[0], getLocalPhotos(local)); $event.stopPropagation()">
+                          <app-media-carousel
+                            *ngIf="getLocalPhotos(local).length; else noLocalImg"
+                            [images]="getLocalPhotos(local)"
+                            [alt]="local.nombre"
+                            [compact]="true">
+                          </app-media-carousel>
+                          <ng-template #noLocalImg>
+                            <div class="budget-product-card__placeholder">
+                              <iconify-icon icon="solar:buildings-bold"></iconify-icon>
+                            </div>
+                          </ng-template>
+                          <span class="budget-locale-card__selected" *ngIf="presupuesto.local?.localID === local.localID">
+                            Seleccionado
+                          </span>
                         </div>
+                        <div class="budget-locale-card__body">
+                          <h4>{{ local.nombre }}</h4>
+                          <ul class="budget-locale-card__meta">
+                            <li><iconify-icon icon="solar:map-point-bold"></iconify-icon> {{ local.direccion }}</li>
+                            <li><iconify-icon icon="solar:user-bold"></iconify-icon> {{ local.capacidad }} personas</li>
+                            <li><iconify-icon icon="solar:clock-circle-bold"></iconify-icon> {{ local.horasEvento }} horas</li>
+                          </ul>
+                          <button type="button" class="budget-select-btn"
+                            [class.is-selected]="presupuesto.local?.localID === local.localID">
+                            {{ presupuesto.local?.localID === local.localID ? '✓ Local elegido' : 'Elegir local' }}
+                          </button>
+                        </div>
+                      </article>
                     </div>
-                </div>  
-                <div class="col-md-3">
-                    <label class="form-label">Apellido Cliente</label>
-                    <div class="icon-field has-validation">
-                        <span class="icon">
-                            <iconify-icon icon="f7:person"></iconify-icon>
-                        </span>
-                        <input 
-                        type="text" 
-                        [(ngModel)]="presupuesto.cliente.apellido" 
-                        name="cli_apellido"
-                        (input)="save()" 
-                        class="form-control" 
-                        placeholder="Apellidos" 
-                        required>
-                        <div class="invalid-feedback">
-                            Please provide first name
+                    <ng-template #noLocales>
+                      <div class="budget-empty">
+                        <p>No hay locales disponibles para {{ presupuesto.evento.invitados || 0 }} invitados.</p>
+                        <p class="budget-empty__hint">Reduce el número de invitados o contáctanos.</p>
+                      </div>
+                    </ng-template>
+                  </div>
+
+                  <!-- CATEGORÍAS (Catering, Mobiliario...) -->
+                  <div *ngFor="let cat of categories">
+                    <div *ngIf="activeTab === categoryTabId(cat)" class="budget-panel">
+                      <h3 class="budget-panel__title">{{ cat.nombre }}</h3>
+                      <p class="budget-panel__desc">Elige una subcategoría y luego selecciona los productos.</p>
+
+                      <div class="budget-subcats">
+                        <button type="button" class="budget-subcat"
+                          *ngFor="let sub of cat.subcategorias"
+                          [class.is-active]="selectedSubcategory?.subcategoriaID === sub.subcategoriaID && selectedSubcategory?.categoriaPadreID === cat.categoriaID"
+                          (click)="selectSubcategory(sub, cat)">
+                          {{ sub.nombre }}
+                          <span class="budget-subcat__limit" *ngIf="sub.limite">máx. {{ sub.limite }}</span>
+                        </button>
+                      </div>
+
+                      <div *ngIf="selectedSubcategory?.categoriaPadreID === cat.categoriaID" class="budget-products">
+                        <div class="budget-products__head">
+                          <h4 class="budget-products__heading">{{ selectedSubcategory.nombre }}</h4>
+                          <span class="budget-products__counter">{{ getLimiteLabel(selectedSubcategory) }}</span>
                         </div>
-                    </div>
-                </div>     
-                <div class="col-md-3">
-                    <label class="form-label">Celular 1</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="presupuesto.cliente.telefono1"
-                    name="cli_tel1"
-                    (input)="save()" 
-                    class="form-control" 
-                    placeholder="(+51) 987 654 321">
-                </div>     
-                <div class="col-md-3">
-                    <label class="form-label">Celular 2</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="presupuesto.cliente.telefono2"
-                    name="cli_tel2"
-                    (input)="save()" 
-                    class="form-control" 
-                    placeholder="(+51) 987 654 321">
-                </div>                                       
-                <div class="col-md-4">
-                    <label class="form-label">Correo</label>
-                    <div class="icon-field has-validation">
-                        <span class="icon">
-                            <iconify-icon icon="mage:email"></iconify-icon>
-                        </span>
-                        <input 
-                        type="email" 
-                        [(ngModel)]="presupuesto.cliente.correo"
-                        name="cli_correo"
-                        (input)="save()" 
-                        class="form-control" 
-                        placeholder="Correo" 
-                        required>
-                        <div class="invalid-feedback">
-                            Please provide email address
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <label class="form-label">Tipo Documento</label>
-                    <select class="form-select" [(ngModel)]="presupuesto.cliente.tipoDocumento"
-                    name="cli_tipo_doc" (change)="save()">
-                        <option>Seleccionar</option>
-                        <option>DNI</option>
-                        <option>Pasaporte</option>
-                    </select>
-                </div>                
-                <div class="col-md-4">
-                    <label class="form-label">Documento</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="presupuesto.cliente.documento"
-                    name="cli_doc"
-                    (input)="save()" 
-                    class="form-control" 
-                    placeholder="Número Documento">
-                </div> 
-                
-                
-                <h6 class="mb-4 text-xl mt-5">Sobre mi Evento</h6>
-                <div class="col-md-3">
-                    <label class="form-label">Tipo de Evento</label>
-                    <select class="form-select radius-8" 
-                            [(ngModel)]="presupuesto.eventoID" 
-                            name="eventoID"
-                            (change)="onEventoChange()"
-                            required>
-                        <option [ngValue]="null" disabled>Seleccionar</option>
-                        <option *ngFor="let cat of eventos" [ngValue]="cat.eventoID">
-                            {{ cat.nombre }}
-                        </option>
-                    </select>
-                  
-                    <!-- <select 
-                        class="form-select"
-                        [(ngModel)]="presupuesto.evento.tipo"
-                        name="evento_tipo"
-                        (change)="save()"
-                    >
-                        <option value="">Seleccionar</option>
-                        <option>Boda</option>
-                        <option>Quinceañero</option>
-                        <option>Aniversario</option>
-                        <option>Corporativo</option>
-                    </select> -->
-                </div>
-
-                <div class="col-md-3">
-                <label class="form-label">N° DE INVITADOS</label>
-                    <input type="number" [(ngModel)]="presupuesto.evento.invitados"
-                    name="evento_invitados"
-                    (input)="save(); filtrarLocalesPorInvitados()" 
-                    class="form-control">
-                </div>
-  
-                <div class="col-md-3">
-                <label class="form-label">FECHA TENTATIVA 1</label>
-                <input 
-                    type="date" 
-                    [(ngModel)]="presupuesto.evento.fecha1"
-                    name="evento_fecha1"
-                    (change)="save()" 
-                    class="form-control">
-                </div>
-
-                <div class="col-md-3">
-                <label class="form-label">FECHA TENTATIVA 2</label>
-                <input type="date" [(ngModel)]="presupuesto.evento.fecha2"
-                    name="evento_fecha2"
-                    (change)="save()" 
-                    class="form-control">
-                </div>
-
-                
-                <h6 class="mb-4 text-xl mt-5"></h6>
-
-                <div class="col-xxl-12">
-                    <div class="card p-0 overflow-hidden position-relative radius-12 h-100">
-                        <div class="card-header py-16 px-24 bg-base border border-end-0 border-start-0 border-top-0 d-flex align-items-center justify-content-between">
-                            <h6 class="text-lg mb-3">Mi Evento</h6>
-                        </div>
-
-                        <div class="card-body p-24 pt-10">
-                            <div class="row align-items-start">
-                                <ul class="nav button-tab nav-pills mb-16 col-md-3 d-lg-block" id="pills-tab-five" role="tablist">
-                                    <li class="nav-item mb-3" role="presentation">
-                                        <button class="nav-link d-flex gap-2 align-items-center fw-semibold text-primary-light radius-4 px-16 py-10 active" id="pills-vertical-home-tab" data-bs-toggle="pill" data-bs-target="#pills-vertical-home" type="button" role="tab" aria-controls="pills-vertical-home" aria-selected="true">
-                                            <iconify-icon icon="solar:home-smile-angle-outline" class="text-xl"></iconify-icon>
-                                            <span class="line-height-1">Local</span>
-                                        </button>
-                                    </li>
-                                    <li class="nav-item mb-3"
-                                        role="presentation"
-                                        *ngFor="let cat of categories; let i = index">
-                                        <button
-                                            class="nav-link d-flex gap-2 fw-semibold text-primary-light radius-4 px-16 py-10"
-                                            [class.active]="false"   
-                                            data-bs-toggle="pill"
-                                            [attr.data-bs-target]="'#tab-'+cat.categoriaID">
-                                            
-                                            <iconify-icon icon="solar:home-smile-angle-outline" class="text-xl"></iconify-icon>
-                                            <span>{{ cat.nombre }}</span>
-                                        </button>
-                                    </li>
-                                    <li class="nav-item mb-3" role="presentation">
-                                        <button class="nav-link d-flex gap-2 align-items-center fw-semibold text-primary-light radius-4 px-16 py-10 " id="pills-vertical-servicios-tab" data-bs-toggle="pill" data-bs-target="#pills-vertical-servicios" type="button" role="tab" aria-controls="pills-vertical-servicios" aria-selected="true">
-                                            <iconify-icon icon="solar:home-smile-angle-outline" class="text-xl"></iconify-icon>
-                                            <span class="line-height-1">Servicios Adicionales</span>
-                                        </button>
-                                    </li>   
-                                    <li class="nav-item mb-3" role="presentation">
-                                        <button class="nav-link d-flex gap-2 align-items-center fw-semibold text-primary-light radius-4 px-16 py-10 " id="pills-vertical-personal-tab" data-bs-toggle="pill" data-bs-target="#pills-vertical-personal" type="button" role="tab" aria-controls="pills-vertical-personal" aria-selected="true">
-                                            <iconify-icon icon="solar:home-smile-angle-outline" class="text-xl"></iconify-icon>
-                                            <span class="line-height-1">Personal del Evento</span>
-                                        </button>
-                                    </li>                                                                                                                                                                                                                                                                                                                   
-                                </ul>
-                                <div class="tab-content col-md-9 d-block" id="pills-tab-fiveContent">
-                                    <div class="tab-pane fade show active" id="pills-vertical-home" role="tabpanel" aria-labelledby="pills-vertical-home-tab" tabindex="0">
-                                        <div class="flex-grow-1">
-                                            <h6 class="text-lg mb-8">Locales</h6>
-
-                                            <div class="row">
-                                                <div class="col-md-6 mb-3" *ngFor="let local of localesFiltrados">
-                                                    <div class="card radius-12 p-3" 
-                                                        [ngClass]="{'border-primary border-3': presupuesto.local?.localID === local.localID}">
-                                                        
-                                                        <h6 class="fw-bold">{{ local.nombre }}</h6>
-                                                        <p class="mb-1"><strong>Dirección:</strong> {{ local.direccion }}</p>
-                                                        <p class="mb-1"><strong>Capacidad:</strong> {{ local.capacidad }}</p>
-                                                        <p class="mb-1"><strong>Horas Evento:</strong> {{ local.horasEvento }}</p>
-
-                                                        <div class="d-flex gap-2 mt-2 overflow-x-scroll">
-                                                        <img *ngFor="let foto of local.fotosUrls"
-                                                            [src]="foto"
-                                                            (click)="openImageModal(foto)"
-                                                            style="width: 100%; height: 240px; object-fit: cover; border-radius: 10px; cursor: zoom-in;">
-                                                        </div>
-
-                                                        <button 
-                                                        (click)="selectLocal(local)" 
-                                                        class="btn mt-3 w-100"
-                                                        [ngClass]="presupuesto.local?.localID === local.localID ? 'btn-success' : 'btn-primary'">
-                                                        {{ presupuesto.local?.localID === local.localID ? 'Seleccionado' : 'Seleccionar Local' }}
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tab-pane fade" *ngFor="let cat of categories"
-                                        [attr.id]="'tab-'+cat.categoriaID"
-                                        role="tabpanel">
-                                        <div class="category-container p-3">
-                                            <h5 class="mb-4 fw-bold text-dark">{{ cat.nombre }}</h5>
-
-                                            <!-- Subcategorías en grid -->
-                                            <div class="row g-3 my-4">
-                                                <div class="col" *ngFor="let sub of cat.subcategorias">
-                                                    <div class="card subcategory-card p-3 h-100 cursor-pointer"
-                                                        [class.selected]="
-                                                            selectedSubcategory?.subcategoriaID === sub.subcategoriaID &&
-                                                            selectedSubcategory?.categoriaPadreID === cat.categoriaID
-                                                        "
-                                                        (click)="selectSubcategory(sub, cat)">
-                                                        <h6 class="fw-semibold my-2">{{ sub.nombre }}</h6>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Productos de subcategoría seleccionada -->
-                                            <div *ngIf="selectedSubcategory?.categoriaPadreID === cat.categoriaID">
-                                                <!-- <h6 class="my-3">Productos de {{ selectedSubcategory.nombre }}</h6>
-                                                <h6 class="my-3"> {{ selectedSubcategory.descripcion }}</h6> -->
-                                                <div class="row mt-4 g-3">
-                                                    <div class="col-md-4" *ngFor="let p of getProductsByLeafCategory(selectedSubcategory)">
-                                                        <div class="card shadow product-card h-100 p-3"
-                                                            [class.selected]="isProductoSeleccionado(p, selectedSubcategory)">
-                                                        
-                                                            <h6 class="fw-bold">{{ p.nombre }}</h6>
-                                                            <p class="mb-2 text-">{{ p.descripcion }}</p>
-
-                                                            <div class="product-images d-flex gap-3 py-3 overflow-auto">
-                                                                <img *ngFor="let foto of p.fotosUrls"
-                                                                    [src]="foto"
-                                                                    (click)="openImageModal(foto)"
-                                                                    class="img-fluid rounded cursor-zoom">
-                                                            </div>
-
-                                                            <button type="button" class="btn"
-                                                                    [ngClass]="isProductoSeleccionado(p, selectedSubcategory) ? 'btn-success' : 'btn-primary'"
-                                                                    (click)="seleccionarProducto(selectedSubcategory, p)">
-                                                                {{ isProductoSeleccionado(p, selectedSubcategory) ? 'Seleccionado' : 'Agregar al evento' }}
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <ng-template #noProducts>
-                                                    <p class="text-muted fst-italic">No hay productos para esta subcategoría</p>
-                                                </ng-template>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="tab-pane fade show" id="pills-vertical-servicios" role="tabpanel" aria-labelledby="pills-vertical-servicios-tab" tabindex="0">
-                                        <div class="flex-grow-1">
-                                            <h6 class="text-lg my-3">Servicios Adicionales</h6>
-
-                                            <div class="row" *ngIf="serviciosAdicionales?.length > 0">
-                                                <div class="col-md-4 mb-3" *ngFor="let servicio of serviciosAdicionales">
-                                                    <div class="card radius-12 p-3">
-                                                        <h6 class="fw-bold">{{ servicio.nombre }}</h6>
-                                                        <p class="mb-1"><strong>Descripcion:</strong> {{ servicio.descripcion }}</p>
-                                                        <!-- <p class="mb-1"><strong>Capacidad:</strong> {{ servicio.capacidad }}</p>
-                                                        <p class="mb-1"><strong>Horas Evento:</strong> {{ servicio.horasEvento }}</p> -->
-
-                                                        <!-- Mostrar fotos -->
-                                                        <div class="d-flex gap-2 mt-2 overflow-x-scroll img_servicio_adicional">
-                                                            <img *ngFor="let foto of servicio.fotosUrls"
-                                                                 [src]="foto"
-                                                                (click)="openImageModal(foto)"
-                                                                style="width: 100%; height: 200px; object-fit: cover; border-radius: 6px; cursor: zoom-in;">
-                                                        </div>
-
-                                                       <button type="button"
-                                                                class="btn mt-3 w-100"
-                                                                [ngClass]="isAdicionalSeleccionado(servicio) ? 'btn-success' : 'btn-primary'"
-                                                                (click)="addAdicional(servicio)">
-                                                            {{ isAdicionalSeleccionado(servicio) ? 'Seleccionado' : 'Añadir' }}
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>    
-                                    <div class="tab-pane fade show" id="pills-vertical-personal" role="tabpanel" aria-labelledby="pills-vertical-personal-tab" tabindex="0">
-                                        <div class="flex-grow-1">
-                                            <div class="flex-grow-1">
-                                                <h6 class="text-lg my-3">Personal del Evento</h6>
-
-                                                <div class="card p-3 radius-12">
-                                                    <!-- PERSONAL DEL EVENTO -->
-                                                    <h6 class="fw-bold">Equipo de Trabajo</h6>
-                                                    <ul class="mt-2">
-                                                        <li>Personal de cocina</li>
-                                                        <li>1 mozo cada 20 invitados</li>
-                                                        <li>1 mozo para la atención de los novios</li>
-                                                        <li>Meitre</li>
-                                                        <li>Seguridad en puerta principal del Club para controlar el ingreso de invitados</li>
-                                                        <li>Anfitriona para dirigir a los invitados en el área de ascensores</li>
-                                                        <li>Supervisor/a del evento</li>
-                                                        <li>Ama de llaves para el aseo de los SS.HH. (incluyen todos los útiles de aseo)</li>
-                                                        <li>Maestro de Ceremonias</li>
-                                                    </ul>
-
-                                                    <hr class="my-3">
-
-                                                    <!-- DJ, SONIDO E ILUMINACIÓN -->
-                                                    <h6 class="fw-bold">DJ, Sonido e Iluminación Profesional</h6>
-                                                    <ul class="mt-2">
-                                                        <li>4 parlantes de 15 pulgadas marca JBL</li>
-                                                        <li>1 consola de audio marca Berengher de 6 canales</li>
-                                                        <li>08 tachos led para ambientación (baño de color)</li>
-                                                        <li>2 micrófonos inalámbricos</li>
-                                                        <li>2 esferas de luz</li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-
-                                            
-                                        </div>
-
-                                    </div>                                                                    
+                        <div class="budget-products-grid">
+                          <article class="budget-product-card"
+                            *ngFor="let p of getProductsByLeafCategory(selectedSubcategory)"
+                            [class.is-selected]="isProductoSeleccionado(p, selectedSubcategory)">
+                            <div class="budget-product-card__img"
+                              (click)="openImageModal(getProductPhotos(p)[0], getProductPhotos(p)); $event.stopPropagation()">
+                              <app-media-carousel
+                                *ngIf="getProductPhotos(p).length; else noProductImg"
+                                [images]="getProductPhotos(p)"
+                                [alt]="p.nombre"
+                                [compact]="true">
+                              </app-media-carousel>
+                              <ng-template #noProductImg>
+                                <div class="budget-product-card__placeholder">
+                                  <iconify-icon icon="solar:cup-hot-bold"></iconify-icon>
                                 </div>
+                              </ng-template>
+                              <span class="budget-product-card__zoom" *ngIf="getProductPhotos(p).length">
+                                <iconify-icon icon="solar:magnifer-zoom-in-bold"></iconify-icon>
+                              </span>
                             </div>
-                        </div>  
+                            <div class="budget-product-card__body">
+                              <h5>{{ p.nombre }}</h5>
+                              <p>{{ p.descripcion }}</p>
+                              <button type="button" class="budget-select-btn"
+                                [class.is-selected]="isProductoSeleccionado(p, selectedSubcategory)"
+                                (click)="seleccionarProducto(selectedSubcategory, p)">
+                                {{ isProductoSeleccionado(p, selectedSubcategory) ? '✓ Seleccionado' : 'Agregar' }}
+                              </button>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+
+                      <div *ngIf="!selectedSubcategory || selectedSubcategory?.categoriaPadreID !== cat.categoriaID"
+                        class="budget-empty budget-empty--inline">
+                        <p>Selecciona una subcategoría para ver los productos.</p>
+                      </div>
                     </div>
-                </div> 
-                
-                <div class="col-12 mt-4">
-                    <div class="card radius-12 p-lg-5 p-3 shadow-sm " style="background:#fafafa;">
-                        <div class="card-header py-16 px-24 border border-end-0 border-start-0 border-top-0 d-lg-flex align-items-center justify-content-between">
-                            <h5 class="fw-bold ">Resumen del Presupuesto</h5>
-                            <button type="button" class="btn d-flex align-items-center gap-1"
-                            [ngClass]="resumenCompleto ? 'btn-light' : 'btn-secondary'"
-                            [disabled]="!resumenCompleto"
-                            (click)="descargarPDF()"
-                            >
-                                <iconify-icon icon="solar:download-linear" class="text-xl"></iconify-icon>
-                                Descargar
-                            </button>
-                            <p *ngIf="!resumenCompleto" class="text-danger mt-2">
-                                Complete todos los campos del presupuesto para poder descargar Proforma.
-                            </p>
-                        </div>                            
-                        <!-- LOCAL -->
-                        <div class="my-5">
-                            <h6 class="text-dark fw-bold mb-1">Local seleccionado</h6>
-                            <div class="ps-2">
-                                <p class="m-0">
-                                    <b>{{ resumen.local?.nombre || '—' }}</b><br>
-                                    <b>{{ resumen.local?.direccion || '—' }}</b>
-                                </p>
+                  </div>
+
+                  <!-- ADICIONALES -->
+                  <div *ngIf="activeTab === 'adicionales'" class="budget-panel">
+                    <h3 class="budget-panel__title">Servicios adicionales</h3>
+                    <p class="budget-panel__desc">Complementa tu evento con extras opcionales.</p>
+                    <div class="budget-products-grid" *ngIf="serviciosAdicionales?.length">
+                      <article class="budget-product-card"
+                        *ngFor="let servicio of serviciosAdicionales"
+                        [class.is-selected]="isAdicionalSeleccionado(servicio)">
+                        <div class="budget-product-card__img"
+                          (click)="openImageModal(getProductPhotos(servicio)[0], getProductPhotos(servicio)); $event.stopPropagation()">
+                          <app-media-carousel
+                            *ngIf="getProductPhotos(servicio).length; else noServicioImg"
+                            [images]="getProductPhotos(servicio)"
+                            [alt]="servicio.nombre"
+                            [compact]="true">
+                          </app-media-carousel>
+                          <ng-template #noServicioImg>
+                            <div class="budget-product-card__placeholder">
+                              <iconify-icon icon="solar:star-bold"></iconify-icon>
                             </div>
+                          </ng-template>
+                          <span class="budget-product-card__zoom" *ngIf="getProductPhotos(servicio).length">
+                            <iconify-icon icon="solar:magnifer-zoom-in-bold"></iconify-icon>
+                          </span>
                         </div>
-
-                        <!-- CATEGORÍAS -->
-                        <h6 class="fw-bold text-dark mb-3">Servicios Incluidos</h6>
-
-                        <div class="row g-3 ps-2">
-                            <!-- COCTEL (1 producto) -->
-                            <div class="col-md-2">
-                                <p class="m-0 text-secondary">Coctel ({{ resumen.coctel?.length || 0 }})</p>
-                                <div *ngIf="resumen.coctel?.length; else sinCoctel">
-                                    <ng-container *ngFor="let e of resumen.coctel">
-                                        <span class="d-block fw-bold">• {{ e.nombre }}</span>
-                                    </ng-container>
-                                </div>
-                                <ng-template #sinCoctel>
-                                    <h6 class="fw-bold text-secondary">—</h6>
-                                </ng-template>
-                            </div>
-
-                            <!-- ENTRADA (varios) -->
-                            <div class="col-md-4">
-                                <p class="m-0 text-secondary">
-                                    Entrada ({{ resumen.entrada?.length || 0 }})
-                                </p>
-                                <div *ngIf="resumen.entrada?.length; else sinEntrada">
-                                    <ng-container *ngFor="let e of resumen.entrada">
-                                        <span class="d-block fw-bold">• {{ e.nombre }}</span>
-                                    </ng-container>
-                                </div>
-                                <ng-template #sinEntrada>
-                                    <h6 class="fw-bold text-secondary">—</h6>
-                                </ng-template>
-                            </div>
-                            <!-- FONDO (varios) -->
-                            <div class="col-md-4">
-                                <p class="m-0 text-secondary">
-                                    Fondo ({{ resumen.fondo?.length || 0 }})
-                                </p>
-                                <div *ngIf="resumen.fondo?.length; else sinFondo">
-                                    <ng-container *ngFor="let f of resumen.fondo">
-                                        <span class="d-block fw-bold">• {{ f.nombre }}</span>
-                                    </ng-container>
-                                </div>
-                                <ng-template #sinFondo>
-                                    <h6 class="fw-bold text-secondary">—</h6>
-                                </ng-template>
-                            </div>
-                            <!-- ENTREMES -->
-                            <div class="col-md-12 mt-3">
-                                <p class="m-0 text-secondary">
-                                    Entremeses ({{ resumen.entremeses?.length || 0 }}/5)
-                                </p>
-                                <ul class="list-unstyled mt-1">
-                                    <li *ngFor="let e of resumen.entremeses" class="mb-1">
-                                        <span class="bg-light text-dark px-3 py-2 w-100 d-flex justify-content-between align-items-center">
-                                            <span>• {{ e.nombre }}</span>
-                                        </span>
-                                    </li>
-                                    <li *ngIf="resumen.entremeses?.length === 0" class="text-secondary fst-italic">—</li>
-                                </ul>
-                            </div>
+                        <div class="budget-product-card__body">
+                          <h5>{{ servicio.nombre }}</h5>
+                          <p>{{ servicio.descripcion }}</p>
+                          <p class="budget-product-card__price">S/ {{ servicio.precio | number:'1.2-2' }} por invitado</p>
+                          <p class="budget-product-card__hint" *ngIf="servicio.cantidadMinima > 1">
+                            Mínimo {{ servicio.cantidadMinima }} invitados
+                          </p>
+                          <p class="budget-product-card__alert" *ngIf="mensajeMinimoAdicional(servicio)">
+                            {{ mensajeMinimoAdicional(servicio) }}
+                          </p>
+                          <button type="button" class="budget-select-btn"
+                            [class.is-selected]="isAdicionalSeleccionado(servicio)"
+                            [disabled]="!puedeSeleccionarAdicional(servicio)"
+                            (click)="addAdicional(servicio)">
+                            {{ isAdicionalSeleccionado(servicio) ? '✓ Añadido' : 'Añadir servicio' }}
+                          </button>
                         </div>
-
-                        <!-- ADICIONALES -->
-                        <div class="my-3">
-                            <h6 class="fw-bold text-dark mb-2">Servicios Adicionales</h6>
-                            <ul class="list-unstyled">
-                                <li *ngFor="let a of resumen.adicionales" class="mb-1">
-                                    <span class="bg-opacity-10 text-dark px-3 py-2 w-100">
-                                        {{ a.nombre }}
-                                    </span>
-                                </li>
-                                <li *ngIf="resumen.adicionales?.length === 0" class="text-secondary fst-italic">
-                                    — Sin adicionales —
-                                </li>
-                            </ul>
-                        </div>
-                        <hr>
+                      </article>
                     </div>
+                  </div>
+
+                  <!-- PERSONAL -->
+                  <div *ngIf="activeTab === 'personal'" class="budget-panel">
+                    <h3 class="budget-panel__title">Personal incluido</h3>
+                    <p class="budget-panel__desc">Estos servicios vienen incluidos en tu cotización Ayllu.</p>
+                    <div class="budget-personal-grid">
+                      <div class="budget-personal-card">
+                        <div class="budget-personal-card__icon"><iconify-icon icon="solar:users-group-rounded-bold"></iconify-icon></div>
+                        <h4>Equipo de trabajo</h4>
+                        <ul>
+                          <li>Personal de cocina</li>
+                          <li>1 mozo cada 20 invitados</li>
+                          <li>1 mozo para atención de novios</li>
+                          <li>Maître y supervisor del evento</li>
+                          <li>Seguridad en puerta principal</li>
+                          <li>Anfitriona en ascensores</li>
+                          <li>Ama de llaves (SS.HH.)</li>
+                          <li>Maestro de ceremonias</li>
+                        </ul>
+                      </div>
+                      <div class="budget-personal-card">
+                        <div class="budget-personal-card__icon"><iconify-icon icon="solar:music-note-bold"></iconify-icon></div>
+                        <h4>DJ, sonido e iluminación</h4>
+                        <ul>
+                          <li>4 parlantes JBL 15"</li>
+                          <li>Consola Berengher 6 canales</li>
+                          <li>8 tachos LED de ambientación</li>
+                          <li>2 micrófonos inalámbricos</li>
+                          <li>2 esferas de luz</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
-            </form>                    
+              </div>
+            </section>
+
+          </div><!-- /budget-main -->
+
+          <!-- ═══ SIDEBAR RESUMEN ═══ -->
+          <aside class="budget-sidebar">
+            <div class="budget-summary">
+              <header class="budget-summary__head">
+                <h3>Resumen</h3>
+                <span class="budget-summary__pct">{{ progressPercent }}%</span>
+              </header>
+
+              <div class="budget-summary__progress">
+                <div class="budget-summary__bar" [style.width.%]="progressPercent"></div>
+              </div>
+
+              <ul class="budget-summary__checks">
+                <li *ngFor="let item of progressChecks" [class.is-done]="item.done">
+                  <span class="budget-summary__check-icon">{{ item.done ? '✓' : '○' }}</span>
+                  {{ item.label }}
+                </li>
+              </ul>
+
+              <div class="budget-summary__section" *ngIf="resumen.local">
+                <h4>Local</h4>
+                <p><strong>{{ resumen.local.nombre }}</strong></p>
+                <p class="budget-summary__muted">{{ resumen.local.direccion }}</p>
+              </div>
+
+              <div class="budget-summary__section">
+                <h4>Menú seleccionado</h4>
+
+                <ng-container *ngIf="hasSelection(resumen.coctel)">
+                  <div class="budget-summary__item" *ngFor="let item of toProductList(resumen.coctel)">
+                    <span class="budget-summary__tag">Coctel</span>
+                    <span>{{ item.nombre }}</span>
+                  </div>
+                </ng-container>
+
+                <ng-container *ngIf="hasSelection(resumen.entrada)">
+                  <div class="budget-summary__item" *ngFor="let item of toProductList(resumen.entrada)">
+                    <span class="budget-summary__tag">Entrada</span>
+                    <span>{{ item.nombre }}</span>
+                  </div>
+                </ng-container>
+
+                <ng-container *ngIf="hasSelection(resumen.fondo)">
+                  <div class="budget-summary__item" *ngFor="let item of toProductList(resumen.fondo)">
+                    <span class="budget-summary__tag">Fondo</span>
+                    <span>{{ item.nombre }}</span>
+                  </div>
+                </ng-container>
+
+                <div class="budget-summary__item" *ngFor="let e of toProductList(resumen.entremeses)">
+                  <span class="budget-summary__tag">Entremés</span>
+                  <span>{{ e.nombre }}</span>
                 </div>
+
+                <p class="budget-summary__empty"
+                  *ngIf="!hasSelection(resumen.coctel) && !hasSelection(resumen.entrada) && !hasSelection(resumen.fondo) && !hasSelection(resumen.entremeses)">
+                  Aún no has seleccionado platos.
+                </p>
+              </div>
+
+              <div class="budget-summary__section" *ngIf="resumen.adicionales?.length">
+                <h4>Adicionales ({{ resumen.adicionales.length }})</h4>
+                <div class="budget-summary__item" *ngFor="let a of resumen.adicionales">
+                  <span>{{ a.nombre }}</span>
+                </div>
+              </div>
+
+              <div class="budget-summary__footer">
+                <p class="budget-summary__alert" *ngIf="!clienteCompleto">
+                  Completa tus datos de contacto en el paso 1 (nombre, apellido, correo y teléfono).
+                </p>
+                <p class="budget-summary__alert" *ngIf="clienteCompleto && invitadosError">{{ invitadosError }}</p>
+                <p class="budget-summary__alert" *ngIf="clienteCompleto && !invitadosError && !resumenCompleto">
+                  Completa local, coctel, entrada, fondo y al menos un entremés para descargar.
+                </p>
+                <button type="button" class="budget-download-btn"
+                  [disabled]="!resumenCompleto || pdfGenerating || !!invitadosError"
+                  (click)="descargarPDF()">
+                  <iconify-icon [icon]="pdfGenerating ? 'solar:refresh-bold' : 'solar:download-minimalistic-bold'"
+                    [class.budget-download-btn__spin]="pdfGenerating"></iconify-icon>
+                  {{ pdfGenerating ? 'Generando PDF…' : 'Descargar proforma PDF' }}
+                </button>
+              </div>
             </div>
-        </div>
+          </aside>
+
+        </div><!-- /budget-layout -->
+      </form>
     </div>
+  </div>
+
 </div>
 
-
-<!-- MODAL GLOBAL PARA AMPLIAR IMÁGENES -->
-<div class="image-modal" [class.open]="modalImage" (click)="closeImageModal()">
-  <img [src]="modalImage" class="image-modal-content" (click)="$event.stopPropagation()">
+<div class="budget-modal" [class.is-open]="modalImage" (click)="closeImageModal()">
+  <button type="button" class="budget-modal__nav budget-modal__nav--prev"
+    *ngIf="modalImages.length > 1" (click)="prevModalImage(); $event.stopPropagation()">‹</button>
+  <figure class="budget-modal__figure" (click)="$event.stopPropagation()">
+    <img [src]="modalImage" alt="Vista ampliada">
+    <figcaption *ngIf="modalImages.length > 1">{{ modalIndex + 1 }} / {{ modalImages.length }}</figcaption>
+  </figure>
+  <button type="button" class="budget-modal__nav budget-modal__nav--next"
+    *ngIf="modalImages.length > 1" (click)="nextModalImage(); $event.stopPropagation()">›</button>
+  <button type="button" class="budget-modal__close" (click)="closeImageModal()">×</button>
 </div>

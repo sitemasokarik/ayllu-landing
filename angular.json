@@ -40,7 +40,8 @@
               "node_modules/swiper/swiper-bundle.min.css",
               "node_modules/quill/dist/quill.snow.css",
               "node_modules/leaflet/dist/leaflet.css",
-              "public/assets/css/style.css"
+              "public/assets/css/style.css",
+              "public/assets/css/sweetalert-overrides.css"
             ],
             "scripts": [
               "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
@@ -56,11 +57,25 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kB",
-                  "maximumError": "4kB"
+                  "maximumWarning": "20kB",
+                  "maximumError": "32kB"
                 }
               ],
-              "outputHashing": "all"
+              "optimization": true,
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "outputHashing": "all",
+              "allowedCommonJsDependencies": [
+                "sweetalert2",
+                "pako"
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,

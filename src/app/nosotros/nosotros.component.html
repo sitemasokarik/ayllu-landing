@@ -1,78 +1,91 @@
-        <!-- Sección Banner -->
-        <section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_nosotros.jpg);">
-            <div class="container">
-                <div class="row">
-                    <div class="col col-xs-12">
-                        <div class="wpo-breadcumb-wrap">
-                        <h2>Nosotros</h2>
-                        <!-- <ol class="wpo-breadcumb-wrap">
-                            <li><a href="index">Inicio</a></li>
-                            <li>Nosotros</li>
-                        </ol> -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="ayllu-page">
 
+  <section class="ayllu-page-hero" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Conócenos</span>
+      <h1 class="ayllu-page-hero__title">Nosotros</h1>
+      <p class="ayllu-page-hero__subtitle">Un equipo apasionado por crear experiencias que trascienden el evento.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Nosotros</span>
+      </div>
+    </div>
+  </section>
 
-        <!-- Contenido principal -->
-        <section class="wpo-about-section section-padding">
-            <div class="container">
-                <div class="wpo-about-section-wrapper">
-                <div class="row align-items-center">
+  <section class="ayllu-section ayllu-section--cream">
+    <div class="container">
+      <div *ngIf="loading" class="ayllu-page-loading">
+        <div class="ayllu-page-loading__spinner"></div>
+        <p>Cargando información...</p>
+      </div>
 
-                    <!-- IMAGEN -->
-                    <div class="col-lg-5 col-md-12 col-12 hover_img">
-                    <div class="wpo-about-img">
-                        <img class="w-100"
-                        [src]="about?.imagenesUrls?.[0] || 'assets/images/equipo_ayllu.jpeg'" 
-                        alt="Equipo Ayllu Eventos">
-                    </div>
-                    </div>
+      <div class="ayllu-about-split" *ngIf="!loading">
+        <div class="ayllu-about-split__content">
+          <span class="ayllu-section-head__eyebrow">¿Quiénes somos?</span>
+          <h2>{{ about?.titulo || 'Su evento exitoso es nuestro trabajo' }}</h2>
+          <p class="ayllu-about-split__text">{{ about?.descripcion }}</p>
+          <a routerLink="/contactanos" class="ayllu-btn ayllu-btn--primary">Contáctanos</a>
+        </div>
+        <div class="ayllu-about-split__img" *ngIf="featuredImage">
+          <img [src]="featuredImage" alt="Equipo Ayllu Eventos" loading="lazy">
+        </div>
+      </div>
 
-                    <!-- CONTENIDO -->
-                    <div class="col-lg-7 col-md-12 col-12">
-                    <div class="wpo-about-content">
-                        <div class="about-title">
-                        <h2>{{ about?.titulo || '¿Quiénes somos?' }}</h2>
-                        </div>
+      <div class="ayllu-about-split__collage-section" *ngIf="!loading && collageGalleryImages.length">
+        <h3>Nuestro equipo en imágenes</h3>
+        <div class="ayllu-photo-collage ayllu-about-split__collage" [class.ayllu-photo-collage--single]="collageGalleryImages.length === 1">
+          <div class="ayllu-photo-collage__item" *ngFor="let img of collageGalleryImages; let i = index">
+            <img [src]="img" [alt]="'Equipo Ayllu Eventos ' + (i + 2)" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                        <div class="text-justify">
-                        <p>{{ about?.descripcion }}</p>
+  <section class="ayllu-section ayllu-section--white" *ngIf="!loading && (hasMision || hasVision)">
+    <div class="container">
+      <div class="ayllu-section-head">
+        <span class="ayllu-section-head__eyebrow">Nuestra esencia</span>
+        <h2>Misión y visión</h2>
+        <p>Lo que nos impulsa hoy y hacia dónde queremos llegar.</p>
+      </div>
+      <div class="ayllu-mission-vision-grid">
+        <article class="ayllu-mission-vision-card" *ngIf="hasMision">
+          <div class="ayllu-mission-vision-card__icon">
+            <iconify-icon icon="solar:flag-bold"></iconify-icon>
+          </div>
+          <h3>{{ about?.misionTitulo || 'Misión' }}</h3>
+          <p>{{ about?.misionTexto }}</p>
+        </article>
+        <article class="ayllu-mission-vision-card" *ngIf="hasVision">
+          <div class="ayllu-mission-vision-card__icon">
+            <iconify-icon icon="solar:eye-bold"></iconify-icon>
+          </div>
+          <h3>{{ about?.visionTitulo || 'Visión' }}</h3>
+          <p>{{ about?.visionTexto }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-                        <a href="/contactanos" class="btn-ver-mas">Contáctanos</a>
-                        </div>
-                    </div>
-                    </div>
+  <section class="ayllu-section ayllu-section--cream" *ngIf="about?.valores?.length">
+    <div class="container">
+      <div class="ayllu-section-head">
+        <span class="ayllu-section-head__eyebrow">Lo que nos define</span>
+        <h2>Nuestros valores</h2>
+        <p>Principios que guían cada decisión y cada detalle de nuestro trabajo.</p>
+      </div>
+      <div class="ayllu-values-grid">
+        <article class="ayllu-value-card" *ngFor="let item of about.valores">
+          <div class="ayllu-value-card__icon">
+            <iconify-icon icon="solar:verified-check-bold"></iconify-icon>
+          </div>
+          <h3>{{ item.nombre }}</h3>
+          <p>{{ item.descripcion }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-                </div>
-                </div>
-            </div>
-        </section>
-
-
-
-        <!-- Valores -->
-        <section class="wpo-fun-fact-section pb-4" *ngIf="about?.valores?.length">
-            <div class="container">
-
-                <div class="row text-center">
-                <div class="col">
-                    <h2>Nuestros valores</h2>
-                </div>
-                </div>
-
-                <div class="row mt-5">
-
-                <div class="col-md-4" *ngFor="let item of about.valores">
-                    <div class="grid">
-                    <h3>{{ item.nombre }}</h3>
-                    <p>{{ item.descripcion }}</p>
-                    </div>
-                </div>
-
-                </div>
-
-            </div>
-        </section>
+</div>

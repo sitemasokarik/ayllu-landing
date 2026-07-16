@@ -6714,7 +6714,7 @@ h1, .h1 {
   font-size: var(--h1) !important;
 }
 
-h2, .h2 {
+h2:not(.swal2-title), .h2 {
   font-size: var(--h2) !important;
 }
 

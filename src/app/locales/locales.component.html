@@ -1,61 +1,137 @@
-<!-- GALERÍA LIGHTBOX -->
-<div class="lightbox" *ngIf="selectedImage" (click)="closeImage()">
-  <button class="nav-btn left" (click)="prevImage(); $event.stopPropagation()" aria-label="Anterior">
-    ‹
-  </button>
+<div class="ayllu-page">
 
-  <!-- evitamos que el click en la imagen se propague al backdrop -->
-  <img
-    [src]="selectedImage"
-    class="lightbox-img"
-    (click)="$event.stopPropagation()"
-    alt="Imagen local"
-  >
-
-  <button class="nav-btn right" (click)="nextImage(); $event.stopPropagation()" aria-label="Siguiente">
-    ›
-  </button>
-
-  <!-- contador opcional -->
-  <div class="lightbox-counter" (click)="$event.stopPropagation()">
-    {{ currentIndex + 1 }} / {{ currentImages.length }}
-  </div>
-</div>
-<!-- Banner -->
-<section class="wpo-page-title page_alto" style="background-image: url(assets/images/banner_locales.jpg);">
-  <div class="container text-center">
-    <h2 class="text-white">Nuestros Locales</h2>
-  </div>
-</section>
-
-<div class="section-title-img text-center pt-5">
-  <img src="assets/images/section-title.png" alt="">
-</div>
-
-<!-- Locales -->
-<section class="section-padding-new">
-  <div class="container">
-    <div *ngIf="loading" class="text-center py-5">
-      <p>Cargando locales...</p>
+  <!-- Lightbox galería -->
+  <div class="lightbox" *ngIf="selectedImage" (click)="closeImage()">
+    <button class="nav-btn left" (click)="prevImage(); $event.stopPropagation()" aria-label="Anterior">‹</button>
+    <img [src]="selectedImage" class="lightbox-img" (click)="$event.stopPropagation()" alt="Imagen local">
+    <button class="nav-btn right" (click)="nextImage(); $event.stopPropagation()" aria-label="Siguiente">›</button>
+    <div class="lightbox-counter" (click)="$event.stopPropagation()">
+      {{ currentIndex + 1 }} / {{ currentImages.length }}
     </div>
+  </div>
 
-    <div class="row g-4" *ngIf="!loading">
-      <div class="col-md-4" *ngFor="let local of locales">
-        <div class="local-card">
-        <img 
-          [src]="local.fotosUrls[0]" 
-          [alt]="local.nombre"
-          (click)="openImage(local.fotosUrls[0], local.fotosUrls)"
-          style="cursor: zoom-in;"
-        >
-          <div class="card-body">
-            <h5>{{ local.nombre }}</h5>
-            <p>Capacidad: {{ local.capacidad }} personas</p>
-            <p>{{ local.direccion }}</p>
-            <a href="/presupuesto-evento" class="theme-btn px-4 mt-2">Reservar</a>
-          </div>
+  <!-- Modal detalle del local -->
+  <div class="locale-modal" *ngIf="showDetailModal && detailLocal" (click)="closeDetail()">
+    <div class="locale-modal__panel" (click)="$event.stopPropagation()">
+      <button type="button" class="locale-modal__close" (click)="closeDetail()" aria-label="Cerrar">×</button>
+      <div class="locale-modal__hero" *ngIf="getPhotos(detailLocal).length">
+        <app-media-carousel
+          [images]="getPhotos(detailLocal)"
+          [alt]="detailLocal.nombre"
+          [autoPlayMs]="6000">
+        </app-media-carousel>
+      </div>
+      <div class="locale-modal__body">
+        <span class="locale-modal__eyebrow">Local</span>
+        <h2>{{ detailLocal.nombre }}</h2>
+        <ul class="locale-modal__meta">
+          <li><iconify-icon icon="solar:map-point-bold"></iconify-icon> {{ detailLocal.direccion }}</li>
+          <li><iconify-icon icon="solar:user-bold"></iconify-icon> Hasta {{ detailLocal.capacidad }} personas</li>
+          <li><iconify-icon icon="solar:clock-circle-bold"></iconify-icon> {{ detailLocal.horasEvento }} horas de evento</li>
+        </ul>
+        <div class="locale-modal__map" *ngIf="detailLocal.direccion?.trim() && getMapUrl(detailLocal.direccion)">
+          <iframe
+            [src]="getMapUrl(detailLocal.direccion)"
+            width="100%"
+            height="260"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación del local">
+          </iframe>
+        </div>
+        <div class="locale-modal__actions">
+          <button type="button" class="ayllu-btn ayllu-btn--ghost"
+            *ngIf="detailLocal.terminosCondiciones?.trim()"
+            (click)="openTyc(detailLocal)">
+            Ver términos y condiciones
+          </button>
+          <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary">Cotizar este local</a>
         </div>
       </div>
     </div>
   </div>
-</section>
+
+  <!-- Modal TyC -->
+  <div class="locale-modal locale-modal--tyc" *ngIf="showTycModal && tycLocal" (click)="closeTyc()">
+    <div class="locale-modal__panel locale-modal__panel--tyc" (click)="$event.stopPropagation()">
+      <button type="button" class="locale-modal__close" (click)="closeTyc()" aria-label="Cerrar">×</button>
+      <div class="locale-modal__body">
+        <span class="locale-modal__eyebrow">Términos y condiciones</span>
+        <h2>{{ tycLocal.nombre }}</h2>
+        <div class="locale-modal__tyc">{{ tycLocal.terminosCondiciones }}</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="ayllu-page-hero" [style.background-image]="'url(' + bannerUrl + ')'">
+    <div class="ayllu-page-hero__content">
+      <span class="ayllu-page-hero__eyebrow">Espacios</span>
+      <h1 class="ayllu-page-hero__title">Nuestros Locales</h1>
+      <p class="ayllu-page-hero__subtitle">Ambientes exclusivos para celebraciones íntimas o eventos de gran escala.</p>
+      <div class="ayllu-page-hero__breadcrumb">
+        <a routerLink="/home">Inicio</a>
+        <span>/</span>
+        <span>Locales</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ayllu-section ayllu-section--white">
+    <div class="container">
+      <div class="ayllu-section-head">
+        <span class="ayllu-section-head__eyebrow">Encuentra tu espacio</span>
+        <h2>Locales disponibles</h2>
+        <p>Explora fotos, capacidad y condiciones. El precio se calcula al armar tu presupuesto.</p>
+      </div>
+
+      <div *ngIf="loading" class="ayllu-page-loading">
+        <div class="ayllu-page-loading__spinner"></div>
+        <p>Cargando locales...</p>
+      </div>
+
+      <div class="ayllu-locales-grid" *ngIf="!loading">
+        <article class="ayllu-locale-card" *ngFor="let local of locales">
+          <div class="ayllu-locale-card__media"
+            (click)="openImage(getPhotos(local)[0], getPhotos(local), $event)">
+            <app-media-carousel
+              *ngIf="getPhotos(local).length; else noLocalPhoto"
+              [images]="getPhotos(local)"
+              [alt]="local.nombre"
+              [compact]="true"
+              [autoPlayMs]="5500">
+            </app-media-carousel>
+            <ng-template #noLocalPhoto>
+              <div class="ayllu-locale-card__placeholder">
+                <iconify-icon icon="solar:buildings-bold"></iconify-icon>
+              </div>
+            </ng-template>
+            <span class="ayllu-locale-card__zoom" *ngIf="getPhotos(local).length > 1">
+              {{ getPhotos(local).length }} fotos
+            </span>
+          </div>
+          <div class="ayllu-locale-card__body">
+            <h3>{{ local.nombre }}</h3>
+            <div class="ayllu-locale-card__meta">
+              <span><iconify-icon icon="solar:user-bold"></iconify-icon> {{ local.capacidad }} personas</span>
+              <span><iconify-icon icon="solar:map-point-bold"></iconify-icon> {{ local.direccion }}</span>
+              <span><iconify-icon icon="solar:clock-circle-bold"></iconify-icon> {{ local.horasEvento }} h</span>
+            </div>
+            <div class="ayllu-locale-card__actions">
+              <button type="button" class="ayllu-btn ayllu-btn--outline ayllu-btn--sm" (click)="openDetail(local)">
+                Ver detalles
+              </button>
+              <button type="button" class="ayllu-btn ayllu-btn--ghost ayllu-btn--sm"
+                *ngIf="local.terminosCondiciones?.trim()"
+                (click)="openTyc(local)">
+                TyC
+              </button>
+              <a routerLink="/presupuesto-evento" class="ayllu-btn ayllu-btn--primary ayllu-btn--sm">Cotizar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</div>

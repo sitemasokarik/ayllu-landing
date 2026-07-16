@@ -629,7 +629,7 @@
             dots: false,
             arrows:false,
             nav: true,
-            navText: ['<i class="fi flaticon-left-arrow"></i>','<i class="fi flaticon-right-arrow-1"></i>'],
+            navText: ['<span class="carousel-arrow" aria-hidden="true">‹</span>','<span class="carousel-arrow" aria-hidden="true">›</span>'],
             responsive: {
                 0 : {
                     items: 1,
@@ -670,7 +670,7 @@
             dots: false,
             arrows:false,
             nav: true,
-            navText: ['<i class="fi flaticon-left-arrow"></i>','<i class="fi flaticon-right-arrow-1"></i>'],
+            navText: ['<span class="carousel-arrow" aria-hidden="true">‹</span>','<span class="carousel-arrow" aria-hidden="true">›</span>'],
             responsive: {
                 0 : {
                     items: 1,
@@ -710,7 +710,7 @@
             dots: false,
             arrows:false,
             nav: true,
-            navText: ['<i class="fi flaticon-left-arrow"></i>','<i class="fi flaticon-right-arrow-1"></i>'],
+            navText: ['<span class="carousel-arrow" aria-hidden="true">‹</span>','<span class="carousel-arrow" aria-hidden="true">›</span>'],
             responsive: {
                 0 : {
                     items: 1,
@@ -748,7 +748,7 @@
             margin: 30,
             loop:true,
             nav: true,
-            navText: ['<i class="fi ti-arrow-left"></i>','<i class="fi ti-arrow-right"></i>'],
+            navText: ['<span class="carousel-arrow" aria-hidden="true">‹</span>','<span class="carousel-arrow" aria-hidden="true">›</span>'],
             dots: false,
             items: 1
         });
@@ -875,7 +875,7 @@
      /*------------------------------------------
         = BACK TO TOP BTN SETTING
     -------------------------------------------*/
-    $("body").append("<a href='#' class='back-to-top'><i class='ti-arrow-up'></i></a>");
+    $("body").append("<a href='#' class='back-to-top' aria-label='Volver arriba'>↑</a>");
 
     function toggleBackToTopBtn() {
         var amountScrolled = 1000;
